@@ -1,4 +1,4 @@
 {
-  "build_from_git": true,
-  "release": "1.0.0"
+  "image": "ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7",
+  "release": "v1.0.0"
 }
