@@ -1,5 +1,11 @@
 # Maison Orders – DevOps projektmunka
 
+[![GitHub CI](https://github.com/wia09/DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/wia09/DevOps/actions/workflows/ci.yml)
+
+Repository: [wia09/DevOps](https://github.com/wia09/DevOps). Az első távoli Linux CI [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/48640302793), 12 egységteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote](evidence/remote/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
+
+A [v1.0.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.0.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés és ellenőrzési eredmények külön is letölthetők.
+
 Egy mobilwebáruház rendeléseit feldolgozó, helyben futtatható demonstráció. A vásárló készüléket rendel, a rendszer készletet foglal, tartós háttérfeladatot hoz létre, majd egy szállítószolgáltatás helyi szimulátorától nyugtát kér. Kiesés esetén automatikus újrapróbálás és ellenőrzött helyreállítás következik.
 
 A projekt a korábbi Maison Phone webáruház témájából indul ki. **Önálló implementáció**: a korábbi Symfony/Vue alkalmazás kódját, adatbázisát, kulcsait és külső szolgáltatásait nem igényli. Egyéni projektként, AI támogatásával készült; a hallgatói szakmai ellenőrzést az [AI-dokumentáció](docs/AI_REVIEW.md) segíti.
@@ -69,7 +75,7 @@ py scripts/security.py --image $image
 
 A Trivy scanner rögzített digesttel fut, HIGH/CRITICAL találat esetén a parancs hibával leáll. Elkészül az image sérülékenységi jelentése, a forrás titok- és Dockerfile-konfigurációvizsgálata, valamint a CycloneDX SBOM. A scanner nem kap Docker-socketet. Az első vizsgálat letölti a sérülékenységi adatbázist.
 
-A [helyben ténylegesen lefuttatott bizonyítékok](evidence/README.md) a repository részei. Ezek **helyi futások**, nem GitHub Actions-eredmények. A `.github/workflows/ci.yml` a feltöltés után fog CI-bizonyítékot adni; a távoli futás és registry-publikálás állapotát az [átadási lista](docs/SUBMISSION.md) külön kezeli.
+A [helyi és távoli bizonyítékok](evidence/README.md) a repository részei. Az `evidence/local` a Windows/Docker Desktop futásokat, az `evidence/remote/ci` a GitHub Actions friss Linux-környezetének eredményeit tartalmazza. A registry-publikálás és a GitOps-telepítés külön ellenőrzendő lépés; ezek állapotát az átadási dokumentáció jelöli.
 
 ## Három alapvető felhasználói folyamat
 
@@ -87,7 +93,7 @@ Közvetlen HTTP-használathoz lásd az [API-leírást és másolható példát](
 - **Kiadás:** `v*` Git-tag esetén a release workflow újra ellenőriz, megépíti és kipróbálja a kiadási image-et, lefuttatja a biztonsági kaput, és **ugyanazt az image-et** küldi a GHCR-be. Siker után digesttel frissíti a `deploy/staging.json` kívánt állapotát.
 - **GitOps:** `scripts/reconcile.py` a Git egy konkrét commitjából olvassa a kívánt állapotot és a Compose-fájlt. Időszakosan alkalmazza és üzleti olvasási művelettel is ellenőrzi. Nem a módosított munkakönyvtárból telepít.
 
-Az alapértelmezett helyi kívánt állapot `build_from_git: true`: a vezérlő az adott Git-commit archivált forrásából épít, és futtatás előtt immutable image-ID-ra oldja fel az eredményt. Így a projekt feltöltetlen registryvel is reprodukálható. A release workflow ezt később GHCR-digestre cseréli.
+A dev kívánt állapota (`deploy/dev.json`) `build_from_git: true`: a vezérlő az adott Git-commit archivált forrásából épít, és futtatás előtt immutable image-ID-ra oldja fel az eredményt. A staging kívánt állapotát a már sikeresen lefutott release workflow a publikált GHCR-digestre állította. A Compose gyorsindítás továbbra is közvetlenül forrásból épít; a registryből végzett GitOps-kiadás külön is kipróbált útvonal.
 
 ```powershell
 # A titok elkészítéséhez egyszer indíts staginget a fenti paranccsal.

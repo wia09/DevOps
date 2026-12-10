@@ -1,0 +1,39 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 899B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 104B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 469B done
+#5 DONE 0.0s
+
+#6 [2/4] RUN python -m pip uninstall -y pip setuptools     && addgroup -g 10001 maison && adduser -D -u 10001 -G maison maison     && mkdir /data /shipping && chown maison:maison /data /shipping
+#6 1.296 Found existing installation: pip 26.2.2
+#6 1.316 Uninstalling pip-26.2.2:
+#6 1.357   Successfully uninstalled pip-26.2.2
+#6 1.366 WARNING: Skipping setuptools as it is not installed.
+#6 1.366 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#6 DONE 1.4s
+
+#7 [3/4] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [4/4] COPY --chown=10001:10001 maison ./maison
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 writing image sha256:dd034f942097afb01fda8c9d12641e2bd0f853b127b70f32ce3866ce0c77930d done
+#9 naming to docker.io/library/maison-orders:check-ad792866-v2 done
+#9 DONE 0.0s

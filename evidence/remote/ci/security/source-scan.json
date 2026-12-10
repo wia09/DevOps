@@ -1,0 +1,30 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a261a7-1b1c-7334-a255-f084ba52086b",
+  "CreatedAt": "2026-12-10T20:31:11.132211925Z",
+  "ArtifactID": "sha256:bf6fcb026b23d748984b53bc8df5c2947b07df329e0b8995230ae9d91ce9f1be",
+  "ArtifactName": "/work",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/wia09/DevOps",
+    "Branch": "main",
+    "Commit": "27213675a7bba38581123865f75b713e464d4436",
+    "CommitMsg": "Worker titokfájl olvasásának stabilizálása regressziós tesztekkel",
+    "Author": "wia09 \u003cvivien.vagasi@gmail.com\u003e",
+    "Committer": "wia09 \u003cvivien.vagasi@gmail.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
+}

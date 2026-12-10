@@ -1,5 +1,19 @@
 # Kiadás, GitOps és visszaállítás
 
+## Végrehajtott kiadás
+
+A `v1.0.0` forráscommitja `27213675a7bba38581123865f75b713e464d4436`. Az [első CI](https://github.com/wia09/DevOps/actions/runs/48640302793) és a [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/48641058477) sikeres. A workflow a `55aff7cbb75c82f568888ebd96bc41c71dfbc846` botcommittal frissítette a staging kívánt állapotát.
+
+Publikált, anonim letöltéssel ellenőrzött artifact:
+
+```text
+ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7
+```
+
+A staging ezt az image-et futtatja. A verzió visszaolvasható a `http://localhost:8082/readyz` végponton, és a rendelési smoke teszt is sikeres. A release-image konfigurációs digestjét a registry manifestjéből is összevetjük a scanner döntésében szereplő image-ID-val; így a publikált és vizsgált artifact azonossága ellenőrizhető.
+
+A [GitHub Release](https://github.com/wia09/DevOps/releases/tag/v1.0.0) a forrásverzióhoz ad tartós kiadási hivatkozást. A letöltött CI/release artifactokat az `evidence/remote` is megőrzi, azok SHA-256 értékét letöltéskor ellenőriztük.
+
 ## Artifact útja
 
 Forráscommit → friss tesztkörnyezet → automatizált üzleti és helyreállítási tesztek → kiadási image és smoke → Trivy-kapu → GHCR-push → registry digest a kívánt állapotban → helyi pull controller → readiness + katalógusellenőrzés.
@@ -8,15 +22,15 @@ Az image Python-base és a scanner digestje rögzített. A GitHub actionök telj
 
 Az SBOM és hash nem digitális aláírás, és önmagában nem bizonyítja a készítő személyét. A pipeline nem állít Cosign-aláírást vagy SLSA-szintet. A registry digest a tartalom kiválasztását és ellenőrizhetőségét biztosítja; a GitHub napló a buildhez és a futási jogosultsághoz ad kontextust.
 
-## Helyi reprodukció registry nélkül
+## Helyi reprodukció és a publikált kiadás
 
-A `deploy/staging.json` alapértelmezése Gitből építést kér. A controller a kiválasztott commitot `git archive` útján a `.runtime/gitops/<commit>` könyvtárba bontja. A build sem nem commitolt fájlokat, sem helyi titkot nem lát. A build után a service-ekhez az immutable image-ID kerül, nem a mozgatható tag.
+A `deploy/dev.json` Gitből építést kér, a staging manifest jelenleg a publikált GHCR-digestet választja. A controller mindkét módban a kiválasztott commitot `git archive` útján a `.runtime/gitops/<commit>` könyvtárba bontja. Gitből építéskor a build sem nem commitolt fájlokat, sem helyi titkot nem lát, és a service-ekhez immutable image-ID kerül. Registryből telepítéskor az immutable registry digest a kívánt állapot.
 
 ```powershell
 py scripts/reconcile.py --environment staging --ref HEAD
 ```
 
-A második futás az azonos commithoz már elkészült image-et használja. A controller a hibás Git-referenciát, a nem engedélyezett image-forrást és az egészségtelen telepítést hibával jelzi. A successful állapot csak a készenlét és egy valódi katalóguslekérdezés után kerül a helyi naplóba.
+Gitből építéskor a második futás az azonos commithoz már elkészült image-et használja; registryből telepítéskor a Docker a digesthez tartozó helyi rétegeket újra felhasználhatja. A controller a hibás Git-referenciát, a nem engedélyezett image-forrást és az egészségtelen telepítést hibával jelzi. A successful állapot csak a készenlét és egy valódi katalóguslekérdezés után kerül a helyi naplóba.
 
 ## Automatikus kiadási útvonal GitHubon
 
@@ -46,6 +60,8 @@ GitOps mellett egy környezetnek egy tulajdonosa van. Ne futtass ugyanarra a sta
 4. Ellenőrizd a `http://localhost:8082/readyz` és `/api/products` végpontot. A Git állapota változatlan, az API helyreállt.
 
 A folyamatot a lokális evidence külön rögzíti. A GitOps-pull nem jelent internetes hozzáférést a helyi Docker daemonhoz.
+
+A publikált kiadáson a `--watch --fetch --interval 5` móddal is végrehajtottuk a próbát: a manuálisan leállított staging API-t a következő egyeztetés automatikusan visszahozta, 15,367 másodperces ellenőrzött helyreállítási idővel. A megőrzött [registry/GitOps bizonyíték](../evidence/remote/gitops-registry.json) tartalmazza a két egyeztetést, a konténer eltérő indulási időpontjait, a sikeres readiness eredményt és az adatbázis integritását. A teszt végén a watch folyamatot leállítottuk; tartós követéshez a dokumentált parancsot futtatni kell.
 
 ## Verzióváltás és rollback
 

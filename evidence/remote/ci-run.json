@@ -1,0 +1,26 @@
+{
+  "run_id": 48640302793,
+  "url": "https://github.com/wia09/DevOps/actions/runs/48640302793",
+  "head_sha": "27213675a7bba38581123865f75b713e464d4436",
+  "conclusion": "success",
+  "artifact": {
+    "id": 16453876281,
+    "name": "verification-27213675a7bba38581123865f75b713e464d4436",
+    "size_in_bytes": 28519,
+    "url": "https://api.github.com/repos/wia09/DevOps/actions/artifacts/16453876281",
+    "archive_download_url": "https://api.github.com/repos/wia09/DevOps/actions/artifacts/16453876281/zip",
+    "expired": false,
+    "created_at": "2026-12-10T20:31:17Z",
+    "expires_at": "2027-01-09T20:31:16Z",
+    "updated_at": "2026-12-10T20:31:17Z",
+    "digest": "sha256:c757af3bb87b830b38201414fe278c67def63a2822c10c32837e89a91857e477",
+    "workflow_run": {
+      "id": 48640302793,
+      "repository_id": 1491627232,
+      "head_repository_id": 1491627232,
+      "head_branch": "main",
+      "head_sha": "27213675a7bba38581123865f75b713e464d4436"
+    }
+  },
+  "artifact_sha256_verified": true
+}

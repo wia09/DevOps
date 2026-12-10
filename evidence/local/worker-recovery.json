@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-10T20:30:08.638338+00:00",
+  "result": "PASS",
+  "incident": "worker host file I/O stalled; Docker targeted restart did not receive exit event",
+  "mitigation": "Docker Desktop restart, image rebuilt with startup-cached validated secret",
+  "orders_before": 4,
+  "orders_after": 4,
+  "stocks_preserved": true,
+  "all_orders_fulfilled": true,
+  "worker_health": "healthy",
+  "source_commit": "27213675a7bba38581123865f75b713e464d4436",
+  "backup_scope": [
+    "orders",
+    "shipments"
+  ],
+  "raw_backups_git_ignored": true
+}

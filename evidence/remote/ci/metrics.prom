@@ -1,0 +1,21 @@
+# TYPE maison_http_requests_total counter
+maison_http_requests_total{route="/api/products",method="GET",status="200"} 100
+# TYPE maison_http_duration_seconds histogram
+maison_http_duration_seconds_bucket{le="0.01"} 99
+maison_http_duration_seconds_bucket{le="0.05"} 100
+maison_http_duration_seconds_bucket{le="0.1"} 100
+maison_http_duration_seconds_bucket{le="0.3"} 100
+maison_http_duration_seconds_bucket{le="1"} 100
+maison_http_duration_seconds_bucket{le="3"} 100
+maison_http_duration_seconds_bucket{le="10"} 100
+maison_http_duration_seconds_bucket{le="+Inf"} 100
+maison_http_duration_seconds_count 100
+maison_http_duration_seconds_sum 0.09516544400008797
+maison_jobs{state="pending"} 0
+maison_jobs{state="processing"} 0
+maison_jobs{state="dead"} 0
+maison_jobs{state="done"} 3
+maison_worker_heartbeat_age_seconds 0.2725493907928467
+maison_oldest_unfinished_seconds 0
+maison_slo_eligible_orders 3
+maison_slo_good_orders 3

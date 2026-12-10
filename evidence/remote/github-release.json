@@ -1,0 +1,43 @@
+{
+  "id": 477295087,
+  "html_url": "https://github.com/wia09/DevOps/releases/tag/v1.0.0",
+  "tag_name": "v1.0.0",
+  "target_commitish": "27213675a7bba38581123865f75b713e464d4436",
+  "published_at": "2026-12-10T20:41:40Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "sbom.cdx.json",
+      "id": 862252240,
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.0.0/sbom.cdx.json",
+      "size": 50908,
+      "sha256": "sha256:d70b461d907772f14b6d9244daee95d8ddafaefad848d480c580a62bda327808",
+      "github_digest": "sha256:d70b461d907772f14b6d9244daee95d8ddafaefad848d480c580a62bda327808"
+    },
+    {
+      "name": "security-decision.json",
+      "id": 862252292,
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.0.0/security-decision.json",
+      "size": 379,
+      "sha256": "sha256:3b983266e4358fbbdbb12ea6d1397b6bece022db98cf11e52365c7a871a5db6f",
+      "github_digest": "sha256:3b983266e4358fbbdbb12ea6d1397b6bece022db98cf11e52365c7a871a5db6f"
+    },
+    {
+      "name": "gitops-registry.json",
+      "id": 862252330,
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.0.0/gitops-registry.json",
+      "size": 2053,
+      "sha256": "sha256:687ef20b04d0916266ee3527dcb3cb67878f18932f3d726934db749196a22734",
+      "github_digest": "sha256:687ef20b04d0916266ee3527dcb3cb67878f18932f3d726934db749196a22734"
+    },
+    {
+      "name": "ci-verification.json",
+      "id": 862252388,
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.0.0/ci-verification.json",
+      "size": 5464,
+      "sha256": "sha256:a7e2d37c371200dd5788efedac00d37c06adac416dcd400ef6a1d2dd37917203",
+      "github_digest": "sha256:a7e2d37c371200dd5788efedac00d37c06adac416dcd400ef6a1d2dd37917203"
+    }
+  ]
+}

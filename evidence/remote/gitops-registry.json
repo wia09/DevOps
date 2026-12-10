@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-12-10T20:42:39.712109+00:00",
+  "result": "PASS",
+  "desired_state_commit": "55aff7cbb75c82f568888ebd96bc41c71dfbc846",
+  "source_commit": "27213675a7bba38581123865f75b713e464d4436",
+  "image": "ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7",
+  "registry_manifest_digest": "sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7",
+  "image_config_digest": "sha256:148306c1e7d2b22b48f28b54f9871f1b0f53676b1ec5c1d849ddb34f64f2fc1f",
+  "security_scanned_image_id": "sha256:148306c1e7d2b22b48f28b54f9871f1b0f53676b1ec5c1d849ddb34f64f2fc1f",
+  "scanned_artifact_matches_published_artifact": true,
+  "anonymous_registry_access": true,
+  "observed_version": "v1.0.0",
+  "fulfilled_orders": [
+    {
+      "id": "aba09c68-3e6b-4ffd-88ff-f24a269a2352",
+      "status": "fulfilled",
+      "total": 249900
+    }
+  ],
+  "watch_command": [
+    "python",
+    "scripts/reconcile.py",
+    "--environment",
+    "staging",
+    "--ref",
+    "origin/main",
+    "--fetch",
+    "--watch",
+    "--interval",
+    "5"
+  ],
+  "watch_reconciliations": [
+    {
+      "result": "PASS",
+      "commit": "55aff7cbb75c82f568888ebd96bc41c71dfbc846",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7",
+      "checked_utc": "2026-12-10T20:42:23.503170+00:00"
+    },
+    {
+      "result": "PASS",
+      "commit": "55aff7cbb75c82f568888ebd96bc41c71dfbc846",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7",
+      "checked_utc": "2026-12-10T20:42:36.787008+00:00"
+    }
+  ],
+  "automatic_stopped_api_recovery_seconds": 15.367,
+  "api_started_before_drift": "2026-12-10T20:41:21.50643261Z",
+  "api_started_after_recovery": "2026-12-10T20:42:30.228128019Z",
+  "client_downtime_observed": true,
+  "watch_process_stopped_after_test": true,
+  "data_integrity": "ok"
+}

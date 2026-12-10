@@ -36,6 +36,8 @@ Az alábbi ellenőrzéseket tényleges futás és diff alapozza meg. Ez **nem he
 | 2026-12-10 | Kritikus hibautak igazolása, nem csak sikeres indítás | Kiesés, retry, lease-visszavétel, nyugtaegyezés, restore, rollback |
 | 2026-12-10 | A generált csomag és konfiguráció biztonsági vizsgálata | Első hibás scan → szükségtelen pip eltávolítása → új scan és SBOM |
 | 2026-12-10 | Bizonyítékok és korlátok dokumentálása | Helyi eredmények elkülönítve a még nem futott GitHub-pipeline-tól |
+| 2026-12-10 | A hiányzó távoli ellenőrzés és kiadás végrehajtása | Sikeres GitHub CI, 12 teszt, sikeres release, SHA-256 alapján ellenőrzött artifactok |
+| 2026-12-10 | Valódi registry/GitOps útvonal ellenőrzése | Anonim pull, scanner-config digest egyezés, staging rendelés, automatikus watch driftjavítás |
 
 Jól használható feladatmegfogalmazás: „Ellenőrizd, hogy a többtételes rendelés második tételének hibája az első készletcsökkentését is visszagörgeti.” Ez cáfolható és konkrét tesztet eredményez. Túl általános megfogalmazás: „legyen biztonságos és működjön minden” – ebből nem derül ki a fenyegetés, a rendszerhatár vagy az elfogadási feltétel. Ezek szakmai példák, nem kitalált, szó szerinti beszélgetésidézetek.
 
