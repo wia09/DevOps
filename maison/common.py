@@ -1,5 +1,6 @@
 import json
 import os
+import secrets
 import time
 from pathlib import Path
 
@@ -13,3 +14,8 @@ def admin_token():
     if len(token) < 32:
         raise RuntimeError("Legalább 32 karakteres generált titok szükséges.")
     return token
+
+
+def authorized(header):
+    # A HTTP-fejléc nem ASCII szövegét is szabályos elutasítással kezeljük.
+    return secrets.compare_digest(header.encode("utf-8"), ("Bearer " + admin_token()).encode("utf-8"))

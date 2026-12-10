@@ -12,7 +12,7 @@
 #3 DONE 0.0s
 
 #4 [internal] load build context
-#4 transferring context: 7.57kB done
+#4 transferring context: 19.91kB done
 #4 DONE 0.0s
 
 #5 [1/4] FROM docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
@@ -30,11 +30,11 @@
 
 #9 exporting to image
 #9 exporting layers 0.1s done
-#9 exporting manifest sha256:ff12d27b7f4b7ce697ccdebfb1c6a1ac630ea2f2a6bc12acc10ea66f5d9bb720 0.0s done
-#9 exporting config sha256:23a23b6ae068ff98c4d4b1dc85f38b93e727cee50cba39d59a2123da1ad8b5c4 0.0s done
-#9 exporting attestation manifest sha256:a33717b855588dd0d739393a5bc5ed38021793e56a0de2135ec435cfac42229e 0.0s done
-#9 exporting manifest list sha256:182c7cd9140786c0246a51f4ccc5731851c378a268189e95457fe8faa83b3d65 0.0s done
-#9 naming to docker.io/library/maison-orders:check-fe723dd0
-#9 naming to docker.io/library/maison-orders:check-fe723dd0 done
-#9 unpacking to docker.io/library/maison-orders:check-fe723dd0 0.0s done
+#9 exporting manifest sha256:b59277afd6caaf1c09b6043336f6800b0b25511ab70afd1f9ca65669e6c90057 0.0s done
+#9 exporting config sha256:3c923674f8b91d9e24a649a10d9edbef4c001713e7b5872d8fc1504b560d0662 0.0s done
+#9 exporting attestation manifest sha256:fd4f48c09b77e5d3a772c29e82b4e2e46cc63a2ce2d70c7ff8c7e960fbdfba8b 0.0s done
+#9 exporting manifest list sha256:94086ece5c4995d173515fdee41cac8c67594f86c060c48b4ee730a8bea10eec
+#9 exporting manifest list sha256:94086ece5c4995d173515fdee41cac8c67594f86c060c48b4ee730a8bea10eec 0.0s done
+#9 naming to docker.io/library/maison-orders:check-07389ec1 done
+#9 unpacking to docker.io/library/maison-orders:check-07389ec1 0.0s done
 #9 DONE 0.3s

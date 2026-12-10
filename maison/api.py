@@ -1,6 +1,5 @@
 import json
 import os
-import secrets
 import sqlite3
 import threading
 import time
@@ -11,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from maison import db
-from maison.common import admin_token, log
+from maison.common import admin_token, authorized, log
 
 COUNTERS = Counter()
 LATENCY = Counter()
@@ -74,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
             raise db.DomainError("Érvénytelen JSON.") from None
 
     def authorize_admin(self):
-        if not secrets.compare_digest(self.headers.get("Authorization", ""), "Bearer " + admin_token()):
+        if not authorized(self.headers.get("Authorization", "")):
             raise db.DomainError("Adminisztrátori hozzáférés szükséges.", 401)
 
     def dispatch(self):

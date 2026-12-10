@@ -1,13 +1,12 @@
 """Külső szállító helyi, tartós és idempotens szimulátora."""
 import json
 import os
-import secrets
 import sqlite3
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from maison.common import admin_token, log
+from maison.common import admin_token, authorized, log
 from maison.db import Connection
 
 
@@ -35,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, {"status": "ok"})
 
     def do_POST(self):
-        if not secrets.compare_digest(self.headers.get("Authorization", ""), "Bearer " + admin_token()):
+        if not authorized(self.headers.get("Authorization", "")):
             return self.reply(401, {"error": "unauthorized"})
         try:
             size = int(self.headers.get("Content-Length", "0"))

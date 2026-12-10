@@ -52,10 +52,13 @@ def reconcile(environment, ref, fetch=False):
         if build:
             # A build a Git-archívumból készül, a munkakönyvtár eltéréseitől függetlenül.
             tag = "maison-orders:git-" + commit
-            probe = subprocess.run(["docker", "image", "inspect", tag, "--format", "{{.Id}}"], capture_output=True, text=True)
-            if probe.returncode:
+            cached = snapshot / ".built-image-id"
+            image = cached.read_text().strip() if cached.exists() else None
+            probe = subprocess.run(["docker", "image", "inspect", image], capture_output=True) if image else None
+            if not probe or probe.returncode:
                 command(["docker", "build", "--build-arg", "VERSION=" + version, "--build-arg", "REVISION=" + commit, "-t", tag, str(snapshot)])
-            image = command(["docker", "image", "inspect", tag, "--format", "{{.Id}}"])
+                image = command(["docker", "image", "inspect", tag, "--format", "{{.Id}}"])
+                cached.write_text(image, encoding="utf-8")
         env["APP_IMAGE"] = image
         if image.startswith("ghcr.io/"):
             command(["docker", "pull", image])

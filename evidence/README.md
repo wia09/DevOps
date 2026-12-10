@@ -14,9 +14,14 @@ Az `evidence/local` fájljai 2026. december 10-i, tényleges helyi futások ered
 | [security/source-scan.json](local/security/source-scan.json) | Forrástitok- és Dockerfile-konfigurációvizsgálat |
 | [observability.json](local/observability.json) | Prometheus target, dashboard provisionálás, valódi firing riasztás és helyreállítás |
 | [application.jpg](local/application.jpg) | Böngészőben megjelenő rendelés és feldolgozási nyugta |
-| `gitops.json` | Commitból végzett egyeztetés, idempotens ismétlés és staging driftjavítás |
+| [dashboard.jpg](local/dashboard.jpg) | Valódi forgalom, válaszidő, feladatsor és az incidens üzleti SLO-hatása |
+| [gitops.json](local/gitops.json) | Commitból végzett egyeztetés, idempotens ismétlés és staging driftjavítás |
+| [environment-isolation.json](local/environment-isolation.json) | A dev rendelések nem jelennek meg az üres staging adatbázisban |
+| [static-checks.json](local/static-checks.json) | JavaScript-szintaxis, actionlint és Prometheus-konfigurációellenőrzés |
 
 A `verification.json` a forrásfájlok SHA-256 értékeit is menti. Később módosult dokumentáció nem változtatja meg egy korábbi futás tényét; alkalmazás-/teszt-/telepítési módosítás után új futás kell. A security döntés pontosan a benne megadott image-re vonatkozik. Minden folyamat kilépési kódját ellenőrizni kell.
+
+A kontrollált monitoringincidens az üzleti SLO-t 66,7%-ra rontotta a háromrendeléses mintában. Ezt a piros értéket megtartjuk: a riasztás és helyreállítás sikeres tesztje nem jelenti azt, hogy az SLO teljesült. A mintát nem tisztítottuk meg a hibás rendeléstől.
 
 ## Új bizonyíték előállítása
 

@@ -56,6 +56,12 @@ def smoke():
         raise AssertionError("A hibás rendelési token hozzáférést kapott")
     except urllib.error.HTTPError as error:
         assert error.code == 404
+    for bad_token in ("invalid", "tést"):
+        try:
+            request("/api/admin/orders/" + order["id"] + "/retry", {}, {"Authorization": "Bearer " + bad_token})
+            raise AssertionError("A hibás admin token hozzáférést kapott")
+        except urllib.error.HTTPError as error:
+            assert error.code == 401
     status, receipt = request("/shipments", {"order_id": order["id"]}, {"Authorization": "Bearer " + admin_token()}, "http://shipping:8081")
     assert receipt["shipment"] == fulfilled["shipment"]
     return {"result": "PASS", "flow": "catalog_order_background_fulfillment_idempotency_auth", "order_id": order["id"], "status": fulfilled["status"], "attempts": fulfilled["attempts"], "duration_seconds": round(time.monotonic() - start, 3)}

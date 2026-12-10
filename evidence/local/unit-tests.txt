@@ -10,6 +10,6 @@ test_sqlite_online_backup_preserves_committed_orders (tests.test_domain.DomainTe
 test_backup_to_fresh_database_and_refuse_overwrite (tests.test_restore.RestoreTests.test_backup_to_fresh_database_and_refuse_overwrite) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.923s
+Ran 10 tests in 0.894s
 
 OK

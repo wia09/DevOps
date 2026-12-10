@@ -1,6 +1,6 @@
 {
-  "started_utc": "2026-12-10T17:46:30.364451+00:00",
-  "project": "maison-check-ed625622",
+  "started_utc": "2026-12-10T17:55:03.528595+00:00",
+  "project": "maison-check-07389ec1",
   "checks": {
     "unit_tests": {
       "result": "PASS",
@@ -8,27 +8,27 @@
     },
     "clean_start": {
       "result": "PASS",
-      "isolated_project": "maison-check-ed625622"
+      "isolated_project": "maison-check-07389ec1"
     },
     "user_flow": {
       "result": "PASS",
       "flow": "catalog_order_background_fulfillment_idempotency_auth",
-      "order_id": "93ada085-ae7b-4feb-823d-3e5063170e9e",
+      "order_id": "6acc336b-35f6-4514-b76c-b54d7937984c",
       "status": "fulfilled",
       "attempts": 1,
-      "duration_seconds": 0.334
+      "duration_seconds": 0.34
     },
     "outage_recovery": {
       "result": "PASS",
       "flow": "shipping_outage_dead_letter_manual_retry",
-      "order_id": "a9e7fc34-d9f9-4f9a-a5a4-7b6b2617d90d",
+      "order_id": "6dc54c00-f9b4-4e37-80c0-ee8a34b3c0cd",
       "failed_attempts": 3,
       "recovered_status": "fulfilled",
-      "duration_seconds": 7.103
+      "duration_seconds": 7.009
     },
     "external_commit_before_worker_ack": {
       "result": "PASS",
-      "order_id": "95d15fb4-0a72-4d59-8a64-3528a4bab43c",
+      "order_id": "a66bdf27-4c97-40ae-b353-21ac263370b2",
       "attempts": 2,
       "same_remote_receipt": true
     },
@@ -42,7 +42,7 @@
       "integrity": "ok",
       "restored_orders": 3,
       "snapshot_equal": true,
-      "rto_seconds": 13.196,
+      "rto_seconds": 13.273,
       "rpo_orders": 0,
       "scope": "orders database, completed jobs"
     },
@@ -58,7 +58,7 @@
       "requests": 100,
       "errors": 0,
       "concurrency": 1,
-      "p95_ms": 22.221
+      "p95_ms": 25.912
     },
     "metrics": {
       "result": "PASS",
@@ -73,22 +73,23 @@
     "deploy/staging.env": "fd5576fe3fdd9c1daeeb86d66799cb89277541c58d1c2ab7dee7c0ef9bb71ed0",
     "deploy/staging.json": "8782c095c8cd1497acc1b08c45d2a52937f841afc9eec820fd3f7e3c6cf16153",
     "maison/__init__.py": "e1e995a9eead79b444cfb02aeb55cb22e74d49b25c127c39a52561cc839f11f2",
-    "maison/api.py": "c0fb5e29b7b8274bda39a6034011e24da88288e4a2da7dd787a76111efd34083",
-    "maison/common.py": "15b13099fdc709d0886f0a8139613272d2d717dd70ccf919d01f0b2f5652ac90",
+    "maison/api.py": "567afbd214f39566636f37fe0eaaf43efb5847a984d25ee6d865a99184e24c59",
+    "maison/common.py": "65934755a14ac4545d8eb1c8777197f7f5a42db74ae49adecd63d941f87b07a7",
     "maison/db.py": "473fbd1a012332d216143c50ac487e94a5236b5e7dc39fc01b1f405104e4d085",
     "maison/health.py": "fcdf73903d15b25fd3e935b23c8e4c3bc110592db998301e398b1d235dcf65f9",
-    "maison/ops.py": "b26533e6b4085c9b603e709f397f45ab0705114da5066f3c95d656c85476fd67",
-    "maison/shipping.py": "061990aaceab6d319c5d5a8a2942baeadbb215c0643a7e4ded00ffeb6477d22d",
+    "maison/ops.py": "bda620d36bfadde518da109afafc704adba5784488d3ec3cff95c26e6e3ff476",
+    "maison/shipping.py": "5ca56a20060c578905ccbfadb714d9a99e06241ab74fbc94b0d7499f2e57901a",
     "maison/static/app.js": "11ff9a574f7162bf0fb302acfb5132b31b80235d5c4fd31c10ae5c9a0444d063",
     "maison/static/index.html": "460d33bbb8562babeb38d762d7cada6866ebbdb9985861ec063a37d6cc1a6ac0",
     "maison/static/style.css": "47bfd2cd4989f845ff858b7e2ced26828e9b66a942b86c9119f54ec1ddd3a262",
     "maison/worker.py": "1acd89a9328b1b1e889cd2ad7cac15cd9b64f27efbd49d32207d2d3b78d2f309",
     "monitoring/alerts.yml": "83bc8d9cad6af74545d925c761a25d8226df9b26d16d2a4896aa40dc35db4088",
-    "monitoring/grafana/dashboards/maison.json": "5b38e3eddaeb3d47f72de2f94a37fd5f935c810901a0ffcc984198a7280695f3",
+    "monitoring/grafana/dashboards/maison.json": "ef8201cb777707aa7433aeacf9e38e0efb2b088fb954a5c5f88126e511379346",
     "monitoring/grafana/provisioning/dashboards/default.yml": "45c4a5eb457276b19478ae90121f1e0c17c9c5a7eee692de5429186fadfe0d83",
     "monitoring/grafana/provisioning/datasources/default.yml": "bef64237e5ede7d38b9c7198b5de57ba5b66fe9735a2bbd9f1085cf3c9a9200a",
     "monitoring/prometheus.yml": "150d0453f04af01aeb96a55547f9d5ba82eae307651ed5dd73993ecee4bfdfb9",
     "scripts/bootstrap.sh": "a3c7a888cd43618893f2dcf8a5c35da07eb63ec3e056a9b934ec4a44e915da8d",
+    "scripts/check_monitoring.py": "375f4dae3bb833211ca2cf808ec1d83b86fd11b385757693fa9f5b5ee299b7e5",
     "scripts/dev.ps1": "e69a4bd2530f0d982d15f5d87eb151e6412fd61828113f25af7940484c51f6e0",
     "scripts/docker_support.py": "b154095210af8ba0d058ce01cdf54b1275537449f0e20254cd040d7e09d91782",
     "scripts/reconcile.py": "295267cde4bcd2d1654ce87f038b70c614d70c35070fefb337ab86f3b4e175f2",
@@ -101,7 +102,7 @@
     "compose.yaml": "5f00a87cd4259bfdfa29bcd906c6cf77ae0d01c4faaa0748f85444f59418f3f4",
     "compose.monitoring.yaml": "b60264fd0b83310a2a463cfa75d93ed965d1e401070b330ce1c97747f0a57ae8"
   },
-  "image_id": "sha256:2df6ee03f9ec933928d5640ff52a6e6d1d63c4d07fe9f6cb5f0c585e0b22d8e0",
+  "image_id": "sha256:94086ece5c4995d173515fdee41cac8c67594f86c060c48b4ee730a8bea10eec",
   "result": "PASS",
-  "finished_utc": "2026-12-10T17:48:07.011135+00:00"
+  "finished_utc": "2026-12-10T17:56:39.506682+00:00"
 }

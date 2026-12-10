@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-12-10T17:56:11.633031+00:00",
+  "result": "PASS",
+  "initial": {
+    "result": "PASS",
+    "commit": "3913d6091caf02df101db753b9cecca09c186819",
+    "environment": "staging",
+    "image": "sha256:98b9712b53db7be5b0957d135c7c96f0de39e4678eb0ca2e305296c140431a9d",
+    "checked_utc": "2026-12-10T17:54:45.210753+00:00"
+  },
+  "reconcile": {
+    "result": "PASS",
+    "commit": "3913d6091caf02df101db753b9cecca09c186819",
+    "environment": "staging",
+    "image": "sha256:ae414fada4480516991dce3df81dc37f34cd76cded9ff178cfca62911655c9f9",
+    "checked_utc": "2026-12-10T17:55:57.485881+00:00"
+  },
+  "idempotent_reconcile": {
+    "result": "PASS",
+    "commit": "3913d6091caf02df101db753b9cecca09c186819",
+    "environment": "staging",
+    "image": "sha256:ae414fada4480516991dce3df81dc37f34cd76cded9ff178cfca62911655c9f9",
+    "checked_utc": "2026-12-10T17:55:59.284382+00:00"
+  },
+  "after_stopped_api_drift": {
+    "result": "PASS",
+    "commit": "3913d6091caf02df101db753b9cecca09c186819",
+    "environment": "staging",
+    "image": "sha256:ae414fada4480516991dce3df81dc37f34cd76cded9ff178cfca62911655c9f9",
+    "checked_utc": "2026-12-10T17:56:09.543178+00:00"
+  },
+  "observed_version": "1.0.0",
+  "scope": "committed source, staging API stop drift",
+  "controller_source_sha256": "4a2918b4d60ca7e407c3298db9ee5816e58053c6d38e000ed151aec9c47a199b"
+}
