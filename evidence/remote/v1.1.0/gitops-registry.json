@@ -1,0 +1,59 @@
+{
+  "checked_utc": "2026-12-10T21:25:31.728750+00:00",
+  "result": "PASS",
+  "desired_state_commit": "a06a8a2f80e765123781e39560974f08b6375d36",
+  "source_commit": "934c631ec6481c25f70d7a32909c274d523fcd01",
+  "image": "ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3",
+  "registry_manifest_digest": "sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3",
+  "image_config_digest": "sha256:a1862116dae3f4959abdebc808087215d6a61c4c38a2350085792d88f51ce89d",
+  "security_scanned_image_id": "sha256:a1862116dae3f4959abdebc808087215d6a61c4c38a2350085792d88f51ce89d",
+  "scanned_artifact_matches_published_artifact": true,
+  "anonymous_registry_access": true,
+  "observed_version": "v1.1.0",
+  "fulfilled_orders": [
+    {
+      "id": "3f52f156-48e4-4c66-af3a-c8d0af5199ea",
+      "status": "fulfilled",
+      "total": 249900
+    },
+    {
+      "id": "aba09c68-3e6b-4ffd-88ff-f24a269a2352",
+      "status": "fulfilled",
+      "total": 249900
+    }
+  ],
+  "watch_command": [
+    "python",
+    "scripts/reconcile.py",
+    "--environment",
+    "staging",
+    "--ref",
+    "origin/main",
+    "--fetch",
+    "--watch",
+    "--interval",
+    "5"
+  ],
+  "watch_reconciliations": [
+    {
+      "result": "PASS",
+      "commit": "a06a8a2f80e765123781e39560974f08b6375d36",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3",
+      "checked_utc": "2026-12-10T21:25:15.257156+00:00"
+    },
+    {
+      "result": "PASS",
+      "commit": "a06a8a2f80e765123781e39560974f08b6375d36",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3",
+      "checked_utc": "2026-12-10T21:25:29.108170+00:00"
+    }
+  ],
+  "automatic_stopped_api_recovery_seconds": 15.863,
+  "api_started_before_drift": "2026-12-10T21:24:53.100218412Z",
+  "api_started_after_recovery": "2026-12-10T21:25:22.48077955Z",
+  "client_downtime_observed": true,
+  "watch_process_stopped_after_test": true,
+  "data_integrity": "ok"
+}

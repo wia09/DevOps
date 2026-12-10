@@ -1,0 +1,37 @@
+Unable to find image 'python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5' locally
+docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5: Pulling from library/python
+916b0eb93fde: Pulling fs layer
+d912a9fc9da0: Pulling fs layer
+1ee4583cbc05: Pulling fs layer
+6b44e06d39a7: Pulling fs layer
+6b44e06d39a7: Waiting
+d912a9fc9da0: Verifying Checksum
+d912a9fc9da0: Download complete
+916b0eb93fde: Verifying Checksum
+916b0eb93fde: Download complete
+1ee4583cbc05: Verifying Checksum
+1ee4583cbc05: Download complete
+916b0eb93fde: Pull complete
+6b44e06d39a7: Download complete
+d912a9fc9da0: Pull complete
+1ee4583cbc05: Pull complete
+6b44e06d39a7: Pull complete
+Digest: sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+Status: Downloaded newer image for python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+test_concurrent_orders_never_oversell (tests.test_domain.DomainTests.test_concurrent_orders_never_oversell) ... ok
+test_expired_lease_is_reclaimed_and_stale_ack_rejected (tests.test_domain.DomainTests.test_expired_lease_is_reclaimed_and_stale_ack_rejected) ... ok
+test_future_schema_blocks_unsafe_downgrade (tests.test_domain.DomainTests.test_future_schema_blocks_unsafe_downgrade) ... ok
+test_invalid_quantity_duplicate_and_token (tests.test_domain.DomainTests.test_invalid_quantity_duplicate_and_token) ... ok
+test_multi_item_failure_rolls_back_stock_and_outbox (tests.test_domain.DomainTests.test_multi_item_failure_rolls_back_stock_and_outbox) ... ok
+test_retry_exhaustion_and_manual_recovery (tests.test_domain.DomainTests.test_retry_exhaustion_and_manual_recovery) ... ok
+test_same_key_does_not_duplicate_or_reserve_twice (tests.test_domain.DomainTests.test_same_key_does_not_duplicate_or_reserve_twice) ... ok
+test_server_owns_price_and_outbox_is_atomic (tests.test_domain.DomainTests.test_server_owns_price_and_outbox_is_atomic) ... ok
+test_sqlite_online_backup_preserves_committed_orders (tests.test_domain.DomainTests.test_sqlite_online_backup_preserves_committed_orders) ... ok
+test_backup_to_fresh_database_and_refuse_overwrite (tests.test_restore.RestoreTests.test_backup_to_fresh_database_and_refuse_overwrite) ... ok
+test_invalid_startup_secret_is_rejected (tests.test_secrets.SecretTests.test_invalid_startup_secret_is_rejected) ... ok
+test_validated_secret_survives_temporary_host_share_loss (tests.test_secrets.SecretTests.test_validated_secret_survives_temporary_host_share_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.250s
+
+OK

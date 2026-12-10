@@ -1,0 +1,8 @@
+{
+  "scanned_utc": "2026-12-10T21:19:57.027136+00:00",
+  "image_id": "sha256:aebc1655865a950b7ed3b0bed5acb3e29c625ac1b8caa490ab3471707a262ca7",
+  "scanner": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "policy": "Minden HIGH és CRITICAL találat blokkol; nincs kivétellista.",
+  "blocking_findings": [],
+  "result": "PASS"
+}

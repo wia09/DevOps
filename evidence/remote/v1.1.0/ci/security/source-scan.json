@@ -1,0 +1,30 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a261d3-bff0-7846-ae3b-ea454ef16906",
+  "CreatedAt": "2026-12-10T21:19:56.91254447Z",
+  "ArtifactID": "sha256:a502ea22a299d71002d9b649d50609f8faf4ef304059bba71899c5c4e4e65a20",
+  "ArtifactName": "/work",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/wia09/DevOps",
+    "Branch": "main",
+    "Commit": "934c631ec6481c25f70d7a32909c274d523fcd01",
+    "CommitMsg": "Részletes rendelési központ és kipróbálható bemutatóműhely",
+    "Author": "wia09 \u003cvivien.vagasi@gmail.com\u003e",
+    "Committer": "wia09 \u003cvivien.vagasi@gmail.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
+}

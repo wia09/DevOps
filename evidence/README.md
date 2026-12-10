@@ -2,6 +2,10 @@
 
 Az `evidence/local` fájljai 2026. december 10-i, tényleges helyi futások eredményei. Új futás friss adatokat adhat. Nem kézzel kitöltött tesztvázak.
 
+A kibővített, ötnézetes felülethez új [teljes helyi ellenőrzés](local/ui-verification/verification.json), [böngészős bejárás](local/ui-review.json), képernyőképek és [távoli CI](remote/v1.1.0/ci-run.json) tartozik. A [kiszolgált fájlok hash-ellenőrzése](local/ui-build.json) igazolja, hogy a localhoston megjelenő HTML, CSS és JavaScript megegyezik a sikeres távoli CI-ben ellenőrzött forrással. A régebbi futások történeti bizonyítékként megmaradnak.
+
+A `v1.1.0` [kiadási futása](remote/v1.1.0/release-run.json), [security-döntése](remote/v1.1.0/release/security/decision.json) és [SBOM-ja](remote/v1.1.0/release/security/sbom.cdx.json) is megmarad. A [registry/GitOps-próba](remote/v1.1.0/gitops-registry.json) ellenőrizte a publikált és vizsgált image azonosságát, a staging verzióját és a 15,863 másodperces automatikus API-helyreállítást. A [staging rendelési próba](remote/v1.1.0/staging-smoke.json) az új csomagból végzett teljes üzleti út. A [GitHub-kiadáshoz](remote/v1.1.0/github-release.json) hat külön letölthető bizonyíték tartozik.
+
 Távoli bizonyíték: az első [GitHub CI-futás](https://github.com/wia09/DevOps/actions/runs/48640302793) sikeres. A [futás és artifact metaadatai](remote/ci-run.json), a [teljes ellenőrzés](remote/ci/verification.json), a [12 egységteszt naplója](remote/ci/unit-tests.txt), a [security-döntés](remote/ci/security/decision.json) és a [CycloneDX SBOM](remote/ci/security/sbom.cdx.json) letöltve és verziózva rendelkezésre állnak. A letöltött ZIP SHA-256 értéke egyezett a GitHub által megadott artifact-digesttel.
 
 A [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/48641058477) is sikeres. A [release-futás metaadatai](remote/release-run.json), a [kiadási security-döntés](remote/release/security/decision.json), a [kiadási SBOM](remote/release/security/sbom.cdx.json) és a [teljes kiadási napló](remote/release-job.log) szintén megmaradnak a repositoryban. A [GitHub-kiadás](remote/github-release.json) nyilvános hivatkozással rendelkezik.
@@ -28,10 +32,11 @@ A [registryből végzett GitOps-próba](remote/gitops-registry.json) igazolja az
 | [worker-recovery.json](local/worker-recovery.json) | A hosszabb helyi futás alatt megakadt worker helyreállítása, adat- és készletmegőrzéssel |
 | [ui-review.json](local/ui-review.json) | Az ötnézetes felület böngészős bejárása, többtermékes kosár, valódi műhelyfolyamatok és mobilnézet |
 | [ui-verification/verification.json](local/ui-verification/verification.json) | A kibővített felület forrásával megismételt teljes, elkülönített helyi ellenőrzés |
+| [ui-build.json](local/ui-build.json) | A localhoston kiszolgált három frontendfájl megegyezik a távoli CI forrásával |
 
 A `verification.json` a forrásfájlok SHA-256 értékeit is menti. Később módosult dokumentáció nem változtatja meg egy korábbi futás tényét; alkalmazás-/teszt-/telepítési módosítás után új futás kell. A security döntés pontosan a benne megadott image-re vonatkozik. Minden folyamat kilépési kódját ellenőrizni kell.
 
-A végső `security/decision.json` image-ID-ja a `clean-clone-verification.json` tesztelt image-ID-jával egyezik. A klón a `88273460f832470aca4741be452f9f60998f2006` forráscommitból készült; a későbbi kiegészítések dokumentációt, bizonyítékokat és a Linux bootstrap titokfájljának jogosultságát érintik. A bootstrap módosítása `sh -n` szintaxisellenőrzést kapott. Az alkalmazáskód a klónban teljes körűen ellenőrzött változat.
+A korábbi helyi bizonyítékcsoportban a `security/decision.json` image-ID-ja a `clean-clone-verification.json` tesztelt image-ID-jával egyezik. Az akkori klón a `88273460f832470aca4741be452f9f60998f2006` forráscommitból készült; ez történeti állapot. Az új rendelési központ forrása `934c631ec6481c25f70d7a32909c274d523fcd01`: külön helyi teljes teszt és friss GitHub CI ellenőrizte. A friss CI security-döntése pontosan a saját `verification.json` fájljában szereplő image-ID-ra vonatkozik.
 
 A kontrollált monitoringincidens az üzleti SLO-t 66,7%-ra rontotta a háromrendeléses mintában. Ezt a piros értéket megtartjuk: a riasztás és helyreállítás sikeres tesztje nem jelenti azt, hogy az SLO teljesült. A mintát nem tisztítottuk meg a hibás rendeléstől.
 

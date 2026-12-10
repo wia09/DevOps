@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-12-10T21:25:46.569689+00:00",
+  "id": 477344940,
+  "url": "https://github.com/wia09/DevOps/releases/tag/v1.1.0",
+  "tag": "v1.1.0",
+  "assets": [
+    {
+      "name": "ci-verification.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/ci-verification.json",
+      "size": 5464,
+      "digest": "sha256:0018ce3dac9966e1abc054e8b1b20a4b9484bddcde1d0c1f227d6fb03c0d7f24"
+    },
+    {
+      "name": "gitops-registry.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/gitops-registry.json",
+      "size": 2174,
+      "digest": "sha256:101aa07c03e59ee520ab5740ffd8c6abb1cfd82058f0e97c38504f32efc2e3d6"
+    },
+    {
+      "name": "sbom.cdx.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/sbom.cdx.json",
+      "size": 50908,
+      "digest": "sha256:d7fac903c75e2bb0e63c71a1d72947fc54feffc3fe004335d0b2c7fe0a5bf4a0"
+    },
+    {
+      "name": "security-decision.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/security-decision.json",
+      "size": 379,
+      "digest": "sha256:f01bbcfe46be8a29dbdcb625cbb47ebaaa4afc5f157fa4fe3a363067a599273d"
+    },
+    {
+      "name": "ui-build.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/ui-build.json",
+      "size": 706,
+      "digest": "sha256:c70ddf9b8c070e854c04ef0f7b93b1d5251bd8acff885b5605699bc0c527efed"
+    },
+    {
+      "name": "ui-review.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.1.0/ui-review.json",
+      "size": 2577,
+      "digest": "sha256:0c9bda6bf922d596ab9426ea956ce413e9ba7f2134b71618c7a12e621f49437a"
+    }
+  ]
+}

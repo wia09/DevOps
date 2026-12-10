@@ -2,9 +2,9 @@
 
 [![GitHub CI](https://github.com/wia09/DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/wia09/DevOps/actions/workflows/ci.yml)
 
-Repository: [wia09/DevOps](https://github.com/wia09/DevOps). Az első távoli Linux CI [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/48640302793), 12 egységteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote](evidence/remote/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
+Repository: [wia09/DevOps](https://github.com/wia09/DevOps). A kibővített rendelési központ távoli Linux CI-je [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/48649533780), 12 egységteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote/v1.1.0](evidence/remote/v1.1.0/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
 
-A [v1.0.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.0.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés és ellenőrzési eredmények külön is letölthetők.
+A [v1.1.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.1.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/v1.1.0/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés, felületi és működési ellenőrzési eredmények külön is letölthetők.
 
 Egy mobilwebáruház rendeléseit feldolgozó, helyben futtatható demonstráció. A vásárló készüléket rendel, a rendszer készletet foglal, tartós háttérfeladatot hoz létre, majd egy szállítószolgáltatás helyi szimulátorától nyugtát kér. Kiesés esetén automatikus újrapróbálás és ellenőrzött helyreállítás következik.
 
@@ -31,20 +31,6 @@ A script véletlen adminisztrátori titkot készít a Gitből kizárt `.secrets/
 
 Nyisd meg: **http://localhost:8080**. A **Készülékek** nézetben állíts össze akár többtermékes kosarat, majd kitalált vásárlói jelöléssel küldd el. A **Rendelések** nézetben a háttérfeldolgozás és a szállítói azonosító követhető; siker esetén az állapot „Teljesült”.
 
-## A felület bemutatása
-
-Az alkalmazás öt összefüggő nézetből áll:
-
-- **Áttekintés:** élő API-, adatbázis- és workerállapot, teljesült/várakozó/hibás feladatok és valós, 30 napos teljesítési SLI.
-- **Készülékek:** készletet mutató katalógus, többtermékes kosár, mennyiségek és végösszeg. Az árakat és a készletet a szerver is ellenőrzi.
-- **Rendelések:** szűrhető saját rendeléslista, tételes összegzés, feldolgozási lépések, bizonylat és biztonságos ismételt beküldés.
-- **Bemutatóműhely:** kattintással indítható sikeres folyamat, idempotencia-ellenőrzés és hibás többtételes rendelés visszagörgetése, majd javítása. A válaszok valódi HTTP-kérésekből származnak.
-- **A projekt működése:** architektúra, kiadási folyamat és közvetlen hivatkozások a tesztekhez, kiadásokhoz, dashboardhoz és bizonyítékokhoz.
-
-Részletes, néhány perces bemutatási sorrend: [felületi útmutató](docs/UI.md). A műhely valódi, készletet fogyasztó próbarendeléseket készít a helyi adattárban; a hibás és az ismételt kérés nem fogyaszt új készletet. Külső frontendcsomag, CDN, fizetés és személyes adat nem szükséges.
-
-![Az ötnézetes rendelési központ áttekintése](evidence/local/ui/overview.jpg)
-
 ```powershell
 # Automatikus egységtesztek Dockerben, host Python nélkül
 powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 test
@@ -68,6 +54,20 @@ powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 monitoring
 A Grafana helyben, csak olvasó nézetben használható belépés nélkül. Minden publikált port a `127.0.0.1` címhez kötött. A szállítószimulátorhoz kizárólag a Compose belső hálózatán lehet hozzáférni.
 
 Linux/macOS alatt: `sh scripts/bootstrap.sh dev`, majd ugyanazok a `docker compose` parancsok használhatók. A fejlesztői script Windows Docker Desktopon a Hyper-V és WSL2 host-megosztási útvonalát is felismeri.
+
+## A felület bemutatása
+
+Az alkalmazás öt összefüggő nézetből áll:
+
+- **Áttekintés:** élő API-, adatbázis- és workerállapot, teljesült/várakozó/hibás feladatok és valós, 30 napos teljesítési SLI.
+- **Készülékek:** készletet mutató katalógus, többtermékes kosár, mennyiségek és végösszeg. Az árakat és a készletet a szerver is ellenőrzi.
+- **Rendelések:** szűrhető saját rendeléslista, tételes összegzés, feldolgozási lépések, bizonylat és biztonságos ismételt beküldés.
+- **Bemutatóműhely:** kattintással indítható sikeres folyamat, idempotencia-ellenőrzés és hibás többtételes rendelés visszagörgetése, majd javítása. A válaszok valódi HTTP-kérésekből származnak.
+- **A projekt működése:** architektúra, kiadási folyamat és közvetlen hivatkozások a tesztekhez, kiadásokhoz, dashboardhoz és bizonyítékokhoz.
+
+Részletes, néhány perces bemutatási sorrend: [felületi útmutató](docs/UI.md). A műhely valódi, készletet fogyasztó próbarendeléseket készít a helyi adattárban; a hibás és az ismételt kérés nem fogyaszt új készletet. Külső frontendcsomag, CDN, fizetés és személyes adat nem szükséges.
+
+![Az ötnézetes rendelési központ áttekintése](evidence/local/ui/overview.jpg)
 
 ## Teljes reprodukció és bizonyítékgyűjtés
 

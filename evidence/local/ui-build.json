@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-12-10T21:18:31.806822+00:00",
+  "source_commit": "934c631ec6481c25f70d7a32909c274d523fcd01",
+  "result": "PASS",
+  "checks": {
+    "index.html": {
+      "result": "PASS",
+      "served_sha256": "9a14bd8ad7923b30bcb53273c34dfb85fa591b02e3e40cf002b6b0ac57732f0d"
+    },
+    "app.js": {
+      "result": "PASS",
+      "served_sha256": "9d2a7e53548e705ed3f323a8d2eba9b8942683a96dc034093cceac03a0b0f743"
+    },
+    "style.css": {
+      "result": "PASS",
+      "served_sha256": "fadf109676b78f4d76922f27b3769e8b85d3b07afd1b02d3f44a115b79f941f4"
+    }
+  },
+  "matches_ci_verified_source": true,
+  "ci_run": "https://github.com/wia09/DevOps/actions/runs/48649533780"
+}
