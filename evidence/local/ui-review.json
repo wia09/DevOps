@@ -1,0 +1,60 @@
+{
+  "checked_utc": "2026-12-10T21:16:22.429Z",
+  "method": "Agent-driven browser UI checks through CUA; not a CI browser test suite",
+  "url": "http://localhost:8080",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "multi_item_cart_quantity_and_checkout",
+      "result": "PASS",
+      "observed": "Aurora 1 + Nova 1; total 319800 HUF; #E8A34BD4 fulfilled, SHIP-beaca0fa-25da-486a-acbb-4ba467fe620c"
+    },
+    {
+      "name": "same_request_replay",
+      "result": "PASS",
+      "observed": "HTTP 200; same ID; stock Aurora 18 -> 18, Nova 12 -> 12, Orbit 6 -> 6"
+    },
+    {
+      "name": "invalid_multi_item_then_correction",
+      "result": "PASS",
+      "observed": "HTTP 404; Aurora stock 18 -> 18; corrected request HTTP 201; #270D183B fulfilled, SHIP-fce7b288-273b-4b6a-9231-cbf3b394e5a7"
+    },
+    {
+      "name": "lab_success",
+      "result": "PASS",
+      "observed": "#908861A8 fulfilled; SHIP-13b07735-8a84-4b4b-ba14-f0e8a3675426"
+    },
+    {
+      "name": "order_filter_and_legacy_tracking",
+      "result": "PASS",
+      "observed": "Failed filter empty; All restores four tracked orders, including legacy #DBFD0813"
+    },
+    {
+      "name": "responsive_menu_and_cart",
+      "result": "PASS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Menu opens/closes; add/remove works; document scrollWidth and clientWidth both 375"
+    },
+    {
+      "name": "final_build_replay_and_console",
+      "result": "PASS",
+      "observed": "HTTP 200 replay after reload; browser error logs empty"
+    }
+  ],
+  "latest_invalid_run": "✓\nKét tételt küldünk együtt\n\nAurora 128 GB (1 db) + ismeretlen termék (1 db). A létező tétel készlete a kérés előtt 16 db.\n\n↻\nA szerver elutasította a hibás terméket\n\nIsmeretlen termék.\n\nPOST 404\n✓\nA készletfoglalás visszagördült\n\nAurora 128 GB: 16 → 16 db. Az elutasított kérés nem hagyott részleges készletfoglalást.\n\nGET 200\n✓\nA javított kérés elküldhető\n\nEltávolítjuk az ismeretlen terméket. Az elutasított kérés kulcsával újra lehet próbálkozni, mert abból nem jött létre rendelés.\n\nJavított kérés elküldése",
+  "screenshots": [
+    "ui/overview.jpg",
+    "ui/catalog.jpg",
+    "ui/orders.jpg",
+    "ui/lab.jpg",
+    "ui/mobile-catalog.jpg"
+  ],
+  "limitations": [
+    "Network interruption in the browser was not injected in this review.",
+    "The backend CI workflow separately checks business flows, outage recovery, restore and rollback.",
+    "Demo orders consume finite local stock."
+  ]
+}

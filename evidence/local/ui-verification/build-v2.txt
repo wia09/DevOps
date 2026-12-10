@@ -1,0 +1,40 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 899B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 104B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 472B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+#5 resolve docker.io/library/python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN python -m pip uninstall -y pip setuptools     && addgroup -g 10001 maison && adduser -D -u 10001 -G maison maison     && mkdir /data /shipping && chown maison:maison /data /shipping
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY --chown=10001:10001 maison ./maison
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:c974323a78c7ae2db8bcaa8fc2eedd26956acc76d460a8cdc9903f2bec315709 0.0s done
+#9 exporting config sha256:1707a3b71cc4eb0411f2d4139298579e33341df8eac832c212a82fa4d9f53a50 0.0s done
+#9 exporting attestation manifest sha256:69083b87432227a2efbe74f33a2576f2bcf6d996a2dc0bb45ed5f17424643399 0.0s done
+#9 exporting manifest list sha256:2ebb98b9c965f08132db88acf4fb5574bafede5bbdd1cc2e75922d0cd6141a71 0.0s done
+#9 naming to docker.io/library/maison-orders:check-2c32f674-v2
+#9 naming to docker.io/library/maison-orders:check-2c32f674-v2 done
+#9 unpacking to docker.io/library/maison-orders:check-2c32f674-v2 0.1s done
+#9 DONE 0.3s

@@ -26,6 +26,8 @@ A [registryből végzett GitOps-próba](remote/gitops-registry.json) igazolja az
 | [static-checks.json](local/static-checks.json) | JavaScript-szintaxis, actionlint és Prometheus-konfigurációellenőrzés |
 | [clean-clone-verification.json](local/clean-clone-verification.json) | A teljes tesztsor külön, csak commitolt fájlokat tartalmazó klónból, új Docker-volume-okkal |
 | [worker-recovery.json](local/worker-recovery.json) | A hosszabb helyi futás alatt megakadt worker helyreállítása, adat- és készletmegőrzéssel |
+| [ui-review.json](local/ui-review.json) | Az ötnézetes felület böngészős bejárása, többtermékes kosár, valódi műhelyfolyamatok és mobilnézet |
+| [ui-verification/verification.json](local/ui-verification/verification.json) | A kibővített felület forrásával megismételt teljes, elkülönített helyi ellenőrzés |
 
 A `verification.json` a forrásfájlok SHA-256 értékeit is menti. Később módosult dokumentáció nem változtatja meg egy korábbi futás tényét; alkalmazás-/teszt-/telepítési módosítás után új futás kell. A security döntés pontosan a benne megadott image-re vonatkozik. Minden folyamat kilépési kódját ellenőrizni kell.
 

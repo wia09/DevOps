@@ -29,7 +29,21 @@ powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 up
 
 A script véletlen adminisztrátori titkot készít a Gitből kizárt `.secrets/dev/admin_token` fájlba, felépíti az image-et és megvárja a szolgáltatások készenlétét. A `Bypass` csak az adott PowerShell-folyamatra vonatkozik; gépszintű házirendet nem módosít.
 
-Nyisd meg: **http://localhost:8080**. Kitalált vásárlói jelöléssel rendelj egy készüléket. A rendelés állapota néhány másodpercen belül „Feladás előkészítve” lesz, szállítói azonosítóval.
+Nyisd meg: **http://localhost:8080**. A **Készülékek** nézetben állíts össze akár többtermékes kosarat, majd kitalált vásárlói jelöléssel küldd el. A **Rendelések** nézetben a háttérfeldolgozás és a szállítói azonosító követhető; siker esetén az állapot „Teljesült”.
+
+## A felület bemutatása
+
+Az alkalmazás öt összefüggő nézetből áll:
+
+- **Áttekintés:** élő API-, adatbázis- és workerállapot, teljesült/várakozó/hibás feladatok és valós, 30 napos teljesítési SLI.
+- **Készülékek:** készletet mutató katalógus, többtermékes kosár, mennyiségek és végösszeg. Az árakat és a készletet a szerver is ellenőrzi.
+- **Rendelések:** szűrhető saját rendeléslista, tételes összegzés, feldolgozási lépések, bizonylat és biztonságos ismételt beküldés.
+- **Bemutatóműhely:** kattintással indítható sikeres folyamat, idempotencia-ellenőrzés és hibás többtételes rendelés visszagörgetése, majd javítása. A válaszok valódi HTTP-kérésekből származnak.
+- **A projekt működése:** architektúra, kiadási folyamat és közvetlen hivatkozások a tesztekhez, kiadásokhoz, dashboardhoz és bizonyítékokhoz.
+
+Részletes, néhány perces bemutatási sorrend: [felületi útmutató](docs/UI.md). A műhely valódi, készletet fogyasztó próbarendeléseket készít a helyi adattárban; a hibás és az ismételt kérés nem fogyaszt új készletet. Külső frontendcsomag, CDN, fizetés és személyes adat nem szükséges.
+
+![Az ötnézetes rendelési központ áttekintése](evidence/local/ui/overview.jpg)
 
 ```powershell
 # Automatikus egységtesztek Dockerben, host Python nélkül

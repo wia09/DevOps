@@ -2,7 +2,7 @@
 
 ## 1. Készülék rendelése
 
-Előfeltétel: egészséges dev stack, készleten lévő termék. A böngészőben a vásárló kitalált jelölést, terméket és 1–10 darabos mennyiséget ad meg. A kliens új UUID idempotenciakulcsot és külön hozzáférési tokent készít. A szerver a saját árából számol, egyetlen tranzakcióban csökkenti a készletet és menti a rendelést/feladatot. A válasz 201 és a rendelés UUID-ja. A worker nyugtát kér, majd `fulfilled` állapotot rögzít. A felület 3 másodpercenként lekérdezi az állapotot.
+Előfeltétel: egészséges dev stack, készleten lévő termék. A Készülékek nézetben a vásárló több terméket is kosárba tesz, típusonként 1–10 darabos mennyiséggel, majd kitalált vásárlói jelöléssel beküldi. A kliens új UUID idempotenciakulcsot és külön hozzáférési tokent készít. A szerver a saját árából számol, egyetlen tranzakcióban csökkenti a készletet és menti a rendelést/feladatot. A válasz 201 és a rendelés UUID-ja. A worker nyugtát kér, majd `fulfilled` állapotot rögzít. A Rendelések nézet 2 másodpercenként lekérdezi az állapotot az aktív böngészőlapon.
 
 **Siker:** rendelés és szállítói azonosító visszaolvasható, készlet csak egyszer csökkent. Automatizálás: `smoke`, `test_server_owns_price_and_outbox_is_atomic`.
 

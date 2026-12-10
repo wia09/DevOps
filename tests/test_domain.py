@@ -31,11 +31,16 @@ class DomainTests(unittest.TestCase):
 
     def test_multi_item_failure_rolls_back_stock_and_outbox(self):
         with self.assertRaises(db.DomainError):
-            self.create(items=[{"sku": "phone-a", "quantity": 1}, {"sku": "missing", "quantity": 1}])
+            # validate() sorts SKUs: fail after the first real stock update.
+            self.create(items=[{"sku": "phone-a", "quantity": 1}, {"sku": "zz-missing", "quantity": 1}])
         with db.connect(self.path) as conn:
             self.assertEqual(conn.execute("SELECT stock FROM products WHERE sku='phone-a'").fetchone()[0], 20)
             self.assertEqual(conn.execute("SELECT count(*) FROM orders").fetchone()[0], 0)
             self.assertEqual(conn.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+        # A rejected transaction must not consume the idempotency key either.
+        corrected, created = self.create()
+        self.assertTrue(created)
+        self.assertEqual(db.get_order(corrected["id"], TOKEN, self.path)["status"], "queued")
 
     def test_same_key_does_not_duplicate_or_reserve_twice(self):
         a = self.create()

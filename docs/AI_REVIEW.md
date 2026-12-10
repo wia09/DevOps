@@ -29,6 +29,14 @@ Az alábbi ellenőrzéseket tényleges futás és diff alapozza meg. Ez **nem he
 
 ## Visszakereshető munkanapló
 
+A bemutatófelület bővítésekor külön szakmai ellenőrzés történt:
+
+- A felület élő metrikákat olvas; hiányzó mérésnél nem ad zöld státuszt vagy kitalált 100%-os SLI-t. A korábbi hibapróbák miatt romló SLI látható marad.
+- A műhely valódi API-kéréseket indít, és a válaszkódot, készletet, rendelésazonosítót, bizonylatot ellenőrzi. Az adminisztrátori titok nem került a böngészőbe.
+- A rollback-egységteszt eredeti `missing` SKU-ja a normalizált rendezésben a valódi termék elé került. Így a teszt még a készletmódosítás előtt hibázott. A javított `zz-missing` a valódi készletfoglalás után okoz hibát; a teszt a készlet, a rendelés, az outbox és a kulcs újrafelhasználhatóságát is ellenőrzi.
+- A rendelési lépésekhez csak a szerver meglévő időbélyegeit használjuk. Az UI nem állít külön, teljes történeti eseménynaplót.
+- A kibővített felület böngészőből vezérelt bejárása igazolta a többtermékes kosarat, az ismétlést, a hibás kérés javítását és a mobilnézetet. Ez elkülönül a CI-ben futó backendtesztektől.
+
 | Dátum | Kérés vagy munkafázis | Eredmény és kontroll |
 | --- | --- | --- |
 | 2026-12-10 | Beadandó a ZIP tananyaga és a 60 pontos értékelési tábla alapján; meglévő webshop lehetőség szerinti használata | Követelményenkénti térkép, önálló rendszerhatár |
