@@ -1,0 +1,77 @@
+# Üzemeltetési és helyreállítási eljárás
+
+Minden parancs a repository gyökeréből fut. A példák a `dev` környezetre vonatkoznak. Stagingnél a `deploy/staging.env` fájl és a 8082-es port szükséges. Előbb azonosítsd a környezetet; ne törölj globálisan Docker-erőforrásokat.
+
+## Az API nem elérhető
+
+1. `docker compose --env-file deploy/dev.env ps` – futás és health külön ellenőrzendő.
+2. `docker compose --env-file deploy/dev.env logs --tail 100 api` – indítási hiba vagy `api_db_error` keresése. Titkot ne másolj a jegyzőkönyvbe.
+3. `Invoke-RestMethod http://localhost:8080/healthz` a folyamatot, `/readyz` a DB-hez kötött készenlétet ellenőrzi.
+4. Ellenőrizd a portütközést, a helyi secret-file meglétét, az adat-volume elérhetőségét és a lemez szabad helyét.
+5. Az ok javítása után `scripts/dev.ps1 up`; GitOps által kezelt stagingnél reconcile. Végül valódi katalóguslekérés és rendelési ellenőrzés szükséges.
+
+## Megakadt feldolgozás
+
+Az API működhet akkor is, ha a worker nem. Nézd meg a `maison_worker_heartbeat_age_seconds`, `maison_jobs` és `maison_oldest_unfinished_seconds` jeleket, majd a worker naplóját:
+
+```powershell
+docker compose --env-file deploy/dev.env logs --tail 100 worker shipping
+docker compose --env-file deploy/dev.env exec -T worker python -m maison.health worker
+```
+
+Leállt worker: az ok javítása után Compose/GitOps-egyeztetés. Az elhagyott feladat alapértelmezésben 10 másodperces lease-lejárat után vehető át. A lease lejárata nem garantálja a külső művelet elmaradását; a szállítói idempotencia ezért kötelező.
+
+## Szállítói kiesés
+
+Bizonyíték: `job_retry` események azonos rendelési ID-val, három próbálkozás, `failed` rendelés és `dead` feladat. A szimulátor hibamódja kontrolláltan reprodukálható:
+
+```powershell
+docker compose --env-file deploy/dev.env exec -T api python -m maison.ops fault-on
+# A böngészőben küldj be egy új demórendelést; várd meg a hibás állapotot.
+docker compose --env-file deploy/dev.env exec -T api python -m maison.ops fault-off
+# A felületen látható saját rendelési ID-val:
+docker compose --env-file deploy/dev.env exec -T api python -m maison.ops retry <rendeles-uuid>
+```
+
+A konténeres ops eszköz a secret-file-ból olvassa az admin tokent; nem kell azt terminálba másolni. Sikeres helyreállítás: ugyanaz a rendelés `fulfilled`, van szállítói nyugta, nincs további készletcsökkentés, a dead-letter gauge nullára tér vissza. A Prometheus riasztása a következő scrape/evaluation után oldódik.
+
+A teljes, automatikus változat: `docker compose --env-file deploy/dev.env exec -T api python -m maison.ops recovery`. Ez tesztrendelést hoz létre és készletet fogyaszt; korlátlanul ne ismételd ugyanazon demóadatokon.
+
+## Rendelési mentés és új környezetbe visszatöltés
+
+Az alkalmazás SQLite online backup API-t használ. Nyitott WAL-adatbázis puszta fájlmásolásával ne készíts mentést. Az egyértelműen bizonyított, automatikus eljárás:
+
+```powershell
+py scripts/verify.py
+```
+
+Ennek `backup_restore` lépése lezárt mentést készít, új projektet és üres volume-ot hoz létre, immutable read-only módban beolvassa a mentést, integrity checket futtat, majd indulás után összeveti az üzleti állapotot. A meglevő adatbázis felülírása tiltott. A mentés pillanatához viszonyított adatvesztést és a visszatöltés idejét a JSON rögzíti.
+
+Kézi rendelési mentés a konténeren belül, egy új fájlnévvel:
+
+```powershell
+docker compose --env-file deploy/dev.env exec -T api python -m maison.ops backup /data/backup-2026-12-10.db
+```
+
+A fájl ekkor ugyanazon adat-volume-on van: ez a logikai mentési művelet demonstrációja, **nem külön tárolón lévő katasztrófavédelmi mentés**. Külső tárolásnál titkosított, hozzáférésvédett és retentionnel kezelt másolat szükséges. A verification script a snapshotot a gazdagépre továbbítja; nem támaszkodik tmpfs-en működő `docker cp` viselkedésre.
+
+Helyreállítási határ: a szállítói nyugtatár külön állapot. A bizonyított restore lezárt, kész feladatokat tartalmazó rendelési adatbázisra vonatkozik. Teljes gépvesztésnél a szállítói volume-ot is konzisztensen menteni kell, vagy valódi külső szállítónál egyeztetni a rendelési ID-kat. Aktív feladatokat tartalmazó kettős adatbázis-restore nem része a bizonyítéknak.
+
+## Hibás kiadás visszaállítása
+
+Elsőként állapítsd meg: alkalmazásimage-, konfiguráció- vagy adatprobléma történt-e. A korábbi image csak kompatibilis sémával biztonságos. GitOpsnál a rossz promotion commitot vond vissza Gitben, majd futtasd a reconcile-t. A manuális futó konténer átírása nem tartós javítás. A [delivery dokumentum](DELIVERY.md) részletezi a lépéseket.
+
+## Rövid incidensjegyzőkönyv
+
+Egy helyi, végrehajtott kísérlet gépi bizonyítéka: `evidence/local/verification.json` és `observability.json`.
+
+| Mező | Kontrollált szállítói incidens |
+| --- | --- |
+| Hatás | Az új rendelés elfogadott, de nem teljesül; készlete foglalva marad |
+| Jel | Worker HTTPError, növekvő próbálkozásszám, dead-letter és riasztás |
+| Ok | A szállítószimulátor kontrollált 503 hibamódja |
+| Beavatkozás | Hibamód kikapcsolása, hitelesített retry ugyanarra a rendelésre |
+| Visszaellenőrzés | Fulfilled állapot, nyugta, változatlan egyszeres készletfoglalás, dead=0 |
+| Tartós kontroll | Hárompróbás korlát, lease-token, szállítói idempotencia, automatikus hibaút-teszt |
+
+Tanulság: a HTTP 201 csak a rendelés tartós elfogadását bizonyítja. A felhasználói sikerhez a háttérfeldolgozás eredményét is meg kell figyelni. Rendelési adatot helyreállítás címén sem szabad ellenőrizetlenül törölni.

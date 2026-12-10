@@ -1,0 +1,74 @@
+{
+  "checked_utc": "2026-12-10T17:51:54.505832+00:00",
+  "targets": [
+    {
+      "job": "maison",
+      "health": "up",
+      "lastError": ""
+    }
+  ],
+  "dashboard": {
+    "uid": "maison-orders",
+    "panels": 8
+  },
+  "incident": {
+    "order_id": "4929e070-5c1f-4568-a195-e760a6bd7428",
+    "alert": "MaisonDeadLetters",
+    "state": "firing"
+  },
+  "recovery": {
+    "status": "fulfilled",
+    "duration_seconds": 2.628
+  },
+  "queries": {
+    "up": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "api:8080",
+          "job": "maison"
+        },
+        "value": [
+          1796925193.402,
+          "1"
+        ]
+      }
+    ],
+    "http_success_5m": [
+      {
+        "metric": {},
+        "value": [
+          1796925195.444,
+          "100"
+        ]
+      }
+    ],
+    "dead_letters": [
+      {
+        "metric": {
+          "__name__": "maison_jobs",
+          "instance": "api:8080",
+          "job": "maison",
+          "state": "dead"
+        },
+        "value": [
+          1796925197.483,
+          "0"
+        ]
+      }
+    ],
+    "business_slo": [
+      {
+        "metric": {
+          "instance": "api:8080",
+          "job": "maison"
+        },
+        "value": [
+          1796925199.541,
+          "66.66666666666667"
+        ]
+      }
+    ]
+  },
+  "result": "PASS"
+}

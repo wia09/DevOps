@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-12-10T17:54:02.902754+00:00",
+  "result": "PASS",
+  "dev_order_count": 3,
+  "staging_order_count": 0,
+  "separate_project_names": [
+    "maison-dev",
+    "maison-staging"
+  ]
+}

@@ -1,0 +1,31 @@
+groups:
+  - name: maison
+    rules:
+      - alert: MaisonApiDown
+        expr: up{job="maison"} == 0
+        for: 20s
+        labels: {severity: critical}
+        annotations:
+          summary: 'A Maison API nem érhető el.'
+          runbook: 'docs/RUNBOOK.md#az-api-nem-elérhető'
+      - alert: MaisonWorkerStale
+        expr: maison_worker_heartbeat_age_seconds > 15
+        for: 20s
+        labels: {severity: warning}
+        annotations:
+          summary: 'A háttérfeldolgozó életjele elmaradt.'
+          runbook: 'docs/RUNBOOK.md#megakadt-feldolgozás'
+      - alert: MaisonDeadLetters
+        expr: maison_jobs{state="dead"} > 0
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Végleg hibás feldolgozás vár beavatkozásra.'
+          runbook: 'docs/RUNBOOK.md#szállítói-kiesés'
+      - alert: MaisonOrderDelayed
+        expr: maison_oldest_unfinished_seconds > 30
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Egy rendelés több mint 30 másodperce nincs feldolgozva.'
+          runbook: 'docs/RUNBOOK.md#megakadt-feldolgozás'

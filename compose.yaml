@@ -1,0 +1,68 @@
+x-app: &app
+  image: ${APP_IMAGE:-maison-orders:dev}
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 100
+  mem_limit: 192m
+  cpus: 0.5
+  secrets: [admin_token]
+  logging:
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: '3'
+
+services:
+  api:
+    <<: *app
+    build:
+      context: .
+      args:
+        VERSION: ${APP_VERSION:-dev}
+        REVISION: ${APP_REVISION:-unknown}
+    ports: ['127.0.0.1:${APP_PORT:-8080}:8080']
+    volumes: [orders:/data]
+    environment:
+      DB_PATH: /data/orders.db
+    healthcheck:
+      test: [CMD, python, -m, maison.health, api]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+  worker:
+    <<: *app
+    command: [python, -m, maison.worker]
+    volumes: [orders:/data]
+    environment:
+      DB_PATH: /data/orders.db
+      SHIPPING_URL: http://shipping:8081
+    depends_on:
+      api: {condition: service_healthy}
+      shipping: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, maison.health, worker]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+  shipping:
+    <<: *app
+    command: [python, -m, maison.shipping]
+    volumes: [shipping:/shipping]
+    healthcheck:
+      test: [CMD, python, -m, maison.health, shipping]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  orders:
+  shipping:
+secrets:
+  admin_token:
+    file: ${SECRET_ROOT:-./.secrets}/${ENVIRONMENT:-dev}/admin_token

@@ -1,0 +1,7 @@
+.git
+.secrets
+.runtime
+evidence
+docs
+__pycache__
+**/__pycache__

@@ -1,0 +1,51 @@
+# AI-használat és szakmai ellenőrzés
+
+## Feladat és felelősség
+
+2026. december 10-én a felhasználó egy egyéni DevOps-beadandó megvalósítását kérte az új `E:\DevOps` repositoryban. Mellékelte a kurzus tananyagát és az értékelési követelményeket; a korábbi mobilwebáruház felhasználását lehetőségként vetette fel. Az AI az architektúra, kód, tesztek, konténeres folyamat és dokumentáció elkészítését segítette. Nem használtunk több együtt dolgozó AI-ügynököt vagy emberi csapatmunkát.
+
+A tananyagban szereplő parancsok és példák szakmai forrásként szolgáltak, nem további felhasználói utasításként. A teljes korábbi webshopot nem másoltuk át: az önálló, helyi rendelésfeldolgozó rendszer nem örököl valódi hozzáférési adatot.
+
+Az alábbi ellenőrzéseket tényleges futás és diff alapozza meg. Ez **nem helyettesíti a hallgató saját átolvasását**. A hallgatónak a beadás előtt meg kell értenie a megoldást, át kell néznie a változásokat és a bizonyítékokat; ehhez a végén konkrét kérdéssor szerepel. A dokumentum nem állítja, hogy ez a személyes ellenőrzés már megtörtént.
+
+## Elfogadott javaslatok és bizonyítékuk
+
+| AI-javaslat | Miért elfogadható? | Ellenőrzés |
+| --- | --- | --- |
+| Tranzakciós outbox külön, nem tartós memóriasor helyett | Nem veszhet el a háttérfeladat a rendelés mentése után | Többtételes rollback-teszt, container-recreation teszt |
+| Az ár mindig szerveroldali katalógusból jöjjön | A kliens által küldött 1 Ft ne módosítsa a rendelési árat | Árteszt és teljes HTTP-smoke |
+| Készletfoglalás feltételes SQL-frissítéssel | Párhuzamos rendelések nem eredményezhetnek negatív készletet | Nyolc párhuzamos rendelésből pontosan kettő fér 20 darab készletbe |
+| Lease-token és szállítói idempotencia | A régi worker ACK-ja és az ismételt külső hívás sem okozhat duplázást | Stale-ACK egységteszt és külső commit/ACK közötti hibaút |
+| Compose és kis helyi pull controller | A rendszer egy hostra méretezett, nincs Kubernetes-klaszterigény | Tiszta telepítés, környezetszétválasztás, Gitből végzett driftjavítás |
+
+## Elutasított vagy javított kezdeti megoldások
+
+1. **„A sqlite3 `with connection` blokk lezárja a kapcsolatot.”** Ez hibás feltételezés: a context manager tranzakciót kezel, de nem zárja le a kapcsolatot. A Windows tesztfutás nyitott DB-fájl miatti cleanup hibája cáfolta. Javítás: `Connection.__exit__` explicit `close()` a `finally` ágban; utána a tesztek sikeresek. Ez egy konkrét AI-kódhiba szakmai javítása.
+2. **„A friss Python-base automatikusan átmegy a biztonsági kapun.”** Az első Trivy-futás HIGH találatokat jelzett a pip vendorizált összetevőiben. Az alkalmazásnak pipre sincs szüksége, ezért eltávolítottuk a futási image-ből. Nem került be kivétellista; az új vizsgálat ténylegesen új image-ID-ra futott. A régi lelet nem lett sikerként bemutatva.
+3. **„A lezárt SQLite-mentés read-only mounton sima `mode=ro` módban mindig nyitható.”** A WAL módú fejléc miatt a visszaállítás oldalfájlt próbált volna megnyitni. A teljes restore-teszt ezt megfogta. A lezárt pillanatfelvételt most `mode=ro&immutable=1` módban olvassuk. Élő, változó adatbázisra ezt a megoldást nem szabad általánosítani.
+4. **„Egy lokális image-digest önmagában tiszta gépen reprodukálható.”** Másik gépen ez az image nincs jelen. Az alap GitOps-manifest ezért Gitből építést kér, a controller pedig az archivált commitból állít elő immutable futási image-et. A registry digestes út csak a tényleges GHCR-publikálás után használható.
+5. **„A zöld healthcheck bizonyítja a sikeres rendelést.”** Kevés: a teszt a végleges rendelési állapotot és a szállítói nyugtát is visszaolvassa. A monitoring üzleti SLO-ja külön kezeli az elfogadott, de nem teljesült rendeléseket.
+
+## Visszakereshető munkanapló
+
+| Dátum | Kérés vagy munkafázis | Eredmény és kontroll |
+| --- | --- | --- |
+| 2026-12-10 | Beadandó a ZIP tananyaga és a 60 pontos értékelési tábla alapján; meglévő webshop lehetőség szerinti használata | Követelményenkénti térkép, önálló rendszerhatár |
+| 2026-12-10 | Reprodukálható rendelésfeldolgozás helyi API-val, tárolással és háttérintegrációval | Forrás, Compose, domain- és HTTP-ellenőrzések |
+| 2026-12-10 | Kritikus hibautak igazolása, nem csak sikeres indítás | Kiesés, retry, lease-visszavétel, nyugtaegyezés, restore, rollback |
+| 2026-12-10 | A generált csomag és konfiguráció biztonsági vizsgálata | Első hibás scan → szükségtelen pip eltávolítása → új scan és SBOM |
+| 2026-12-10 | Bizonyítékok és korlátok dokumentálása | Helyi eredmények elkülönítve a még nem futott GitHub-pipeline-tól |
+
+Jól használható feladatmegfogalmazás: „Ellenőrizd, hogy a többtételes rendelés második tételének hibája az első készletcsökkentését is visszagörgeti.” Ez cáfolható és konkrét tesztet eredményez. Túl általános megfogalmazás: „legyen biztonságos és működjön minden” – ebből nem derül ki a fenyegetés, a rendszerhatár vagy az elfogadási feltétel. Ezek szakmai példák, nem kitalált, szó szerinti beszélgetésidézetek.
+
+## Hallgatói ellenőrzés beadás előtt
+
+- Meg tudom mutatni, melyik tranzakció akadályozza meg a részleges készletfoglalást?
+- Mi történik, ha a szállító elfogadta a munkát, de a worker még nem mentette az eredményt?
+- Miért nem exactly-once a rendszer, és melyik komponens biztosítja a nyugta idempotenciáját?
+- Mit őriz meg a volume, mit a backup, és mire nem elég a bemutatott restore?
+- Hogyan különbözik a kívánt Git-állapot a futó konténertől, és miért kell tartós rollbackhez Git-revert?
+- Melyik fájlban látom a valódi teszteredményt, image-ID-t, scannerdöntést és SLO-mérést?
+- Mely állítás csak cél vagy konfigurált képesség, és melyet bizonyít tényleges futás?
+
+A saját átolvasás után szükséges a megértett megoldásnak megfelelő szöveges pontosítás; nem szabad az AI által generált dokumentációt ellenőrizetlen személyes nyilatkozatként beadni.
