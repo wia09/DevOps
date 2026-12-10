@@ -14,6 +14,8 @@ A rendszer több az alapvető CRUD-nál: tranzakciós készletfoglalás, outbox,
 
 Előfeltétel: Git és működő **Docker Desktop Linux konténerekkel**, Docker Compose V2 vagy újabb. Az első indítás internetet igényel az image-ekhez; fizetős felhőszolgáltatás nem szükséges. A Docker Desktop kapjon legalább 2 CPU-t és 2 GB memóriát. A teljes megfigyelési csomaghoz 4 GB ajánlott.
 
+Windows alatt rövid, ékezetmentes elérési út javasolt, például `E:\DevOps`. A helyi Docker Desktop Hyper-V host-megosztása az ékezetes `házik` könyvtárban végzett klónpróbán elakadt; a tiszta reprodukciós ellenőrzés ezért külön, ékezetmentes útvonalú klónból futott.
+
 ```powershell
 cd E:\DevOps
 powershell -ExecutionPolicy Bypass -File scripts/dev.ps1 up
@@ -76,6 +78,8 @@ A [helyben ténylegesen lefuttatott bizonyítékok](evidence/README.md) a reposi
 3. **Szállítói hiba és helyreállítás:** három sikertelen próbálkozás → `failed` állapot → okfeltárás → szállító helyreállítása → hitelesített adminisztrátori retry → ugyanaz a rendelés teljesül. Ellenőrzés: `maison.ops recovery`.
 
 A negyedik folyamat az adatmentésből új környezetbe történő visszaállítás. A lépések, elvárt eredmények és korlátok a [folyamatleírásban](docs/FLOWS.md) és a [runbookban](docs/RUNBOOK.md) szerepelnek.
+
+Közvetlen HTTP-használathoz lásd az [API-leírást és másolható példát](docs/API.md).
 
 ## CI, artifact és GitOps
 

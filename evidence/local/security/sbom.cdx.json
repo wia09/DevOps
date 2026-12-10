@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:85245c37-ef45-41c0-83f7-b49df070e006",
+  "serialNumber": "urn:uuid:ce194979-2986-45a5-85a5-f2ff01b7a450",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-10T17:45:20+00:00",
+    "timestamp": "2026-12-10T18:00:46+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "83aeb276-6acb-4ee4-bf51-64c0b05102df",
+      "bom-ref": "75a4e1e0-3ef3-4266-96b8-c008a0cb80d6",
       "type": "container",
       "name": "/work/.runtime/security/image.tar",
       "properties": [
@@ -30,15 +30,7 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:1eb821e62c613b566b2138bfcaf1af81efcc2f4b1f7f57a37a105f3f522d1e67"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:2adb240e58c7286932eccec1139dcff196e716851696e79f3f0d4db1689717d8"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:64bcc08656840282fce1356da25fff133caa564d020d1e12511137cc3cec5092"
+          "value": "sha256:571f33153632d65351d9e6df20219a2a55e9921b086b5adecc5f462bb02f03ba"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -46,7 +38,15 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:799dc12b9c06fa9f8f4fdd2cfcfb0daaddee2b01fd84ac71c03cf7eb6d5863b0"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
           "value": "sha256:8a2ba434252d77c48190765d2364c98cbc55a4c885beaa50032cd3ce46c666cb"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:e3d126261f614ab041ad59e766c398bf8f50e95fee69362c37c2b66306c73594"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -54,7 +54,7 @@
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:c408dead30247268d09bf9abb214784e34e739018dc9b24e0ef450d13871aafa"
+          "value": "sha256:a2c6f459a317a133fa2bfcf38dbb3b762b10b0476b8b2f25fbe6998bdadc4e00"
         },
         {
           "name": "aquasecurity:trivy:Labels:org.opencontainers.image.revision",
@@ -70,7 +70,7 @@
         },
         {
           "name": "aquasecurity:trivy:Labels:org.opencontainers.image.version",
-          "value": "1.0.0"
+          "value": "evidence-v1"
         },
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -78,14 +78,14 @@
         },
         {
           "name": "aquasecurity:trivy:Size",
-          "value": "48107008"
+          "value": "48108032"
         }
       ]
     }
   },
   "components": [
     {
-      "bom-ref": "ab3fe223-cc6c-416d-add8-df6b028ab7e0",
+      "bom-ref": "6ac44edf-81f7-4e2a-bf45-30fe64e391ea",
       "type": "operating-system",
       "name": "alpine",
       "version": "3.25.0",
@@ -1657,13 +1657,7 @@
   ],
   "dependencies": [
     {
-      "ref": "83aeb276-6acb-4ee4-bf51-64c0b05102df",
-      "dependsOn": [
-        "ab3fe223-cc6c-416d-add8-df6b028ab7e0"
-      ]
-    },
-    {
-      "ref": "ab3fe223-cc6c-416d-add8-df6b028ab7e0",
+      "ref": "6ac44edf-81f7-4e2a-bf45-30fe64e391ea",
       "dependsOn": [
         "pkg:apk/alpine/.python-rundeps@20261208.012957?arch=noarch&distro=3.25.0",
         "pkg:apk/alpine/alpine-baselayout@3.8.0-r0?arch=x86_64&distro=3.25.0",
@@ -1673,6 +1667,12 @@
         "pkg:apk/alpine/musl-utils@1.2.6-r7?arch=x86_64&distro=3.25.0",
         "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.0",
         "pkg:apk/alpine/tzdata@2026f-r0?arch=x86_64&distro=3.25.0"
+      ]
+    },
+    {
+      "ref": "75a4e1e0-3ef3-4266-96b8-c008a0cb80d6",
+      "dependsOn": [
+        "6ac44edf-81f7-4e2a-bf45-30fe64e391ea"
       ]
     },
     {

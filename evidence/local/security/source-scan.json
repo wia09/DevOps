@@ -3,10 +3,19 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2610f-4bbc-7994-896b-a62e73abfff5",
-  "CreatedAt": "2026-12-10T17:45:22.108629028Z",
+  "ReportID": "01a2611d-7165-7829-8f62-325861b14795",
+  "CreatedAt": "2026-12-10T18:00:49.253536327Z",
+  "ArtifactID": "sha256:ef560003da021393c1883f49f51fdffc0e4be70f4f2d4cccce1ea76a7d1265f9",
   "ArtifactName": "/work",
-  "ArtifactType": "filesystem",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/wia09/DevOps.git",
+    "Branch": "main",
+    "Commit": "88273460f832470aca4741be452f9f60998f2006",
+    "CommitMsg": "Hitelesítés erősítése és ellenőrzött GitOps, monitoring bizonyíték",
+    "Author": "wia09 \u003cvivien.vagasi@gmail.com\u003e",
+    "Committer": "wia09 \u003cvivien.vagasi@gmail.com\u003e"
+  },
   "Results": [
     {
       "Target": "Dockerfile",

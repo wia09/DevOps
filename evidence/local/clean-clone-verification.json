@@ -1,0 +1,108 @@
+{
+  "started_utc": "2026-12-10T17:58:36.044049+00:00",
+  "project": "maison-check-773e721b",
+  "checks": {
+    "unit_tests": {
+      "result": "PASS",
+      "log": "unit-tests.txt"
+    },
+    "clean_start": {
+      "result": "PASS",
+      "isolated_project": "maison-check-773e721b"
+    },
+    "user_flow": {
+      "result": "PASS",
+      "flow": "catalog_order_background_fulfillment_idempotency_auth",
+      "order_id": "49fd2ff9-8d55-4c74-8030-c0b50ffa9d35",
+      "status": "fulfilled",
+      "attempts": 1,
+      "duration_seconds": 0.645
+    },
+    "outage_recovery": {
+      "result": "PASS",
+      "flow": "shipping_outage_dead_letter_manual_retry",
+      "order_id": "b16906b0-b3c3-4f58-b8ba-2bb9a6f4627a",
+      "failed_attempts": 3,
+      "recovered_status": "fulfilled",
+      "duration_seconds": 7.352
+    },
+    "external_commit_before_worker_ack": {
+      "result": "PASS",
+      "order_id": "af17f830-b8d5-4083-a2f5-4c2a1f154bb5",
+      "attempts": 2,
+      "same_remote_receipt": true
+    },
+    "container_recreation_persistence": {
+      "result": "PASS",
+      "orders": 3
+    },
+    "backup_restore": {
+      "result": "PASS",
+      "backup_orders": 3,
+      "integrity": "ok",
+      "restored_orders": 3,
+      "snapshot_equal": true,
+      "rto_seconds": 13.359,
+      "rpo_orders": 0,
+      "scope": "orders database, completed jobs"
+    },
+    "version_upgrade_rollback": {
+      "result": "PASS",
+      "from": "evidence-v1",
+      "to": "evidence-v2",
+      "rollback": "evidence-v1",
+      "data_preserved": true
+    },
+    "http_sample": {
+      "result": "PASS",
+      "requests": 100,
+      "errors": 0,
+      "concurrency": 1,
+      "p95_ms": 18.292
+    },
+    "metrics": {
+      "result": "PASS",
+      "file": "metrics.prom"
+    }
+  },
+  "source_hashes": {
+    ".github/workflows/ci.yml": "15f09652dc750ddf8705d10d49cc1e12ca5ed3484e5ea7a50b23b9544bc44cfa",
+    ".github/workflows/release.yml": "c72982408c7b6b12fafe51db13d3a08ff785acf3f04cd33d5a906a0e9d8834a8",
+    "deploy/dev.env": "34188584b12457d362c547b2bd4e31a980eca5024d1b677d59861a119fbfce5e",
+    "deploy/dev.json": "9306b602e05aaa416b64de035cacc8eb3857533668d00c0ef609711705e4b681",
+    "deploy/staging.env": "fd5576fe3fdd9c1daeeb86d66799cb89277541c58d1c2ab7dee7c0ef9bb71ed0",
+    "deploy/staging.json": "8782c095c8cd1497acc1b08c45d2a52937f841afc9eec820fd3f7e3c6cf16153",
+    "maison/__init__.py": "e1e995a9eead79b444cfb02aeb55cb22e74d49b25c127c39a52561cc839f11f2",
+    "maison/api.py": "953bef08620120bf25887f47a5c2e8e166cf356d294559dc1e703f9620d231c8",
+    "maison/common.py": "65934755a14ac4545d8eb1c8777197f7f5a42db74ae49adecd63d941f87b07a7",
+    "maison/db.py": "473fbd1a012332d216143c50ac487e94a5236b5e7dc39fc01b1f405104e4d085",
+    "maison/health.py": "fcdf73903d15b25fd3e935b23c8e4c3bc110592db998301e398b1d235dcf65f9",
+    "maison/ops.py": "bda620d36bfadde518da109afafc704adba5784488d3ec3cff95c26e6e3ff476",
+    "maison/shipping.py": "c2394d800668930b612f849b8bfe2696a5e0c1e06b8735391f4cb810920c6b35",
+    "maison/static/app.js": "11ff9a574f7162bf0fb302acfb5132b31b80235d5c4fd31c10ae5c9a0444d063",
+    "maison/static/index.html": "460d33bbb8562babeb38d762d7cada6866ebbdb9985861ec063a37d6cc1a6ac0",
+    "maison/static/style.css": "47bfd2cd4989f845ff858b7e2ced26828e9b66a942b86c9119f54ec1ddd3a262",
+    "maison/worker.py": "1acd89a9328b1b1e889cd2ad7cac15cd9b64f27efbd49d32207d2d3b78d2f309",
+    "monitoring/alerts.yml": "83bc8d9cad6af74545d925c761a25d8226df9b26d16d2a4896aa40dc35db4088",
+    "monitoring/grafana/dashboards/maison.json": "2a8d3d0fb220d7792f3e2f6fac4cfb2777693722d4c8b99bc23e716da650de4d",
+    "monitoring/grafana/provisioning/dashboards/default.yml": "45c4a5eb457276b19478ae90121f1e0c17c9c5a7eee692de5429186fadfe0d83",
+    "monitoring/grafana/provisioning/datasources/default.yml": "bef64237e5ede7d38b9c7198b5de57ba5b66fe9735a2bbd9f1085cf3c9a9200a",
+    "monitoring/prometheus.yml": "150d0453f04af01aeb96a55547f9d5ba82eae307651ed5dd73993ecee4bfdfb9",
+    "scripts/bootstrap.sh": "a3c7a888cd43618893f2dcf8a5c35da07eb63ec3e056a9b934ec4a44e915da8d",
+    "scripts/check_monitoring.py": "375f4dae3bb833211ca2cf808ec1d83b86fd11b385757693fa9f5b5ee299b7e5",
+    "scripts/dev.ps1": "e69a4bd2530f0d982d15f5d87eb151e6412fd61828113f25af7940484c51f6e0",
+    "scripts/docker_support.py": "b154095210af8ba0d058ce01cdf54b1275537449f0e20254cd040d7e09d91782",
+    "scripts/reconcile.py": "4a2918b4d60ca7e407c3298db9ee5816e58053c6d38e000ed151aec9c47a199b",
+    "scripts/security.py": "9aa870d5b77d12591f8bd258ef3d16cf17b7d8e332988f56502fb0eeb94b26f7",
+    "scripts/verify.py": "ff2e97250b04ace9a27e668af3f8ebbcc1eb515ffcdd162b48d5469c84d90d2f",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_domain.py": "fdd99bc0fe8574e2a93d9e12712e5571ad8ba0c4e2abceba2cef2a2b58806824",
+    "tests/test_restore.py": "76cf8c5cfc2ed1f905fe992aed630842a3d56f86bbc7136201a7f758abb6ead2",
+    "Dockerfile": "63a93fa7d485dd1485cb598b91f56998b3de26f2eed0258ca1da90e59fd4ad48",
+    "compose.yaml": "5f00a87cd4259bfdfa29bcd906c6cf77ae0d01c4faaa0748f85444f59418f3f4",
+    "compose.monitoring.yaml": "b60264fd0b83310a2a463cfa75d93ed965d1e401070b330ce1c97747f0a57ae8"
+  },
+  "image_id": "sha256:bd098ea63e408670e759b542ce37389168f2607bdeccd7724bcb8a27b6d6375a",
+  "result": "PASS",
+  "finished_utc": "2026-12-10T18:00:11.995241+00:00"
+}

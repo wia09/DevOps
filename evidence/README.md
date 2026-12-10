@@ -18,8 +18,11 @@ Az `evidence/local` fájljai 2026. december 10-i, tényleges helyi futások ered
 | [gitops.json](local/gitops.json) | Commitból végzett egyeztetés, idempotens ismétlés és staging driftjavítás |
 | [environment-isolation.json](local/environment-isolation.json) | A dev rendelések nem jelennek meg az üres staging adatbázisban |
 | [static-checks.json](local/static-checks.json) | JavaScript-szintaxis, actionlint és Prometheus-konfigurációellenőrzés |
+| [clean-clone-verification.json](local/clean-clone-verification.json) | A teljes tesztsor külön, csak commitolt fájlokat tartalmazó klónból, új Docker-volume-okkal |
 
 A `verification.json` a forrásfájlok SHA-256 értékeit is menti. Később módosult dokumentáció nem változtatja meg egy korábbi futás tényét; alkalmazás-/teszt-/telepítési módosítás után új futás kell. A security döntés pontosan a benne megadott image-re vonatkozik. Minden folyamat kilépési kódját ellenőrizni kell.
+
+A végső `security/decision.json` image-ID-ja a `clean-clone-verification.json` tesztelt image-ID-jával egyezik. A klón a `88273460f832470aca4741be452f9f60998f2006` forráscommitból készült; a későbbi kiegészítések dokumentációt, bizonyítékokat és a Linux bootstrap titokfájljának jogosultságát érintik. A bootstrap módosítása `sh -n` szintaxisellenőrzést kapott. Az alkalmazáskód a klónban teljes körűen ellenőrzött változat.
 
 A kontrollált monitoringincidens az üzleti SLO-t 66,7%-ra rontotta a háromrendeléses mintában. Ezt a piros értéket megtartjuk: a riasztás és helyreállítás sikeres tesztje nem jelenti azt, hogy az SLO teljesült. A mintát nem tisztítottuk meg a hibás rendeléstől.
 

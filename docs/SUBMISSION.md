@@ -22,4 +22,14 @@ A beadás tárgya a Git repository, benne forrás, telepítési konfiguráció, 
 6. `git status --short` alapján győződj meg arról, hogy nincs kihagyott forrás vagy dokumentáció. A `.secrets`, `.runtime`, DB-k és mentések maradjanak kizárva.
 7. Az oktató által kért beadási felületre a megfelelő repository/commit hivatkozását add le határidőig. Ezt a rendszer nem teszi meg helyetted.
 
+A helyi commitok feltöltése az előkészített `main` ágról:
+
+```powershell
+cd E:\DevOps
+git status
+git push -u origin main
+```
+
+Ezután a GitHub repository **Actions** lapján nézhető meg a CI futása, és a workflow által megőrzött artifact letölthető. A feltöltés, az oktatási beadás és az opcionális release-tag három külön művelet.
+
 A pontozási térkép maximumokat mutat, nem pontgarancia. A három kritikus feltételt külön ellenőrizd: tiszta reprodukció, valódi titok hiánya és automatizált felhasználói folyamat.

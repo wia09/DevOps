@@ -31,5 +31,12 @@
   },
   "observed_version": "1.0.0",
   "scope": "committed source, staging API stop drift",
-  "controller_source_sha256": "4a2918b4d60ca7e407c3298db9ee5816e58053c6d38e000ed151aec9c47a199b"
+  "controller_source_sha256": "4a2918b4d60ca7e407c3298db9ee5816e58053c6d38e000ed151aec9c47a199b",
+  "final_source_deployment": {
+    "result": "PASS",
+    "commit": "88273460f832470aca4741be452f9f60998f2006",
+    "environment": "staging",
+    "image": "sha256:2a310985884a681021a8ccc13fdf1f962c750a58bd0351ba9754418b6b8cb960",
+    "checked_utc": "2026-12-10T17:58:28.380404+00:00"
+  }
 }

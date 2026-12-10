@@ -75,3 +75,5 @@ A CI a kódot és artifactot ellenőrzi; a release automatizmus frissíti a kív
 Az admin API és a szállító szimulátora legalább 32 karakteres generált bearer titkot kér. Titok nem szerepel environment értékben, image-build argumentumban vagy Gitben. A rendelési tokeneket a kliens generálja; a DB csak hash-t tárol. A konténerek UID 10001 alatt, read-only root filesystemmel, capabilityk nélkül futnak. A valódi DB- és integrációs hozzáférések nem szükségesek.
 
 A Compose secret-file oktatási megoldás, nem titkosított Vault. A gazdagép és Docker-admin hozzáférhet. A mentés és a helyi `.runtime` adatai is csak a gazdagépen maradnak. A monitoring image-ek digesttel rögzítettek, de az alkalmazásimage-re kiállított vizsgálati eredmény nem jelenti automatikusan a teljes Docker Desktop vagy minden opcionális image auditját.
+
+A Linux bootstrap a titok szülőkönyvtárát 0700, a külön csatolt fájlt 0644 módra állítja. A host más felhasználója a szülőkönyvtáron nem léphet át, a konténer UID 10001 felhasználója viszont a bind-mountolt fájlt olvashatja. A Compose fájlalapú secretjeinek UID/GID-átírására nem támaszkodunk.
