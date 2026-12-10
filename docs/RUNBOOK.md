@@ -21,6 +21,10 @@ docker compose --env-file deploy/dev.env exec -T worker python -m maison.health 
 
 Leállt worker: az ok javítása után Compose/GitOps-egyeztetés. Az elhagyott feladat alapértelmezésben 10 másodperces lease-lejárat után vehető át. A lease lejárata nem garantálja a külső művelet elmaradását; a szállítói idempotencia ezért kötelező.
 
+Windows Docker Desktop alatt a hostról csatolt secret-file olvasása is megakadhat a fájlmegosztás hibája miatt. Az adminisztrátori titkot ezért a folyamat induláskor ellenőrzi és memóriában tartja; rendelésenként nem olvassa újra a host fájlrendszerét. Titokcsere után az érintett szolgáltatásokat újra kell létrehozni. A hiányzó vagy túl rövid indulási titok továbbra is blokkolja az indulást.
+
+Ha a Docker a worker célzott újraindításánál `did not receive an exit event` hibát ad, előbb készíts online mentést a rendelési és szállítói adatbázisról. Az aktív konténerek azonosítása után Docker Desktop-újraindítás válhat szükségessé. Ez a motor összes futó konténerét rövid időre érinti; a named volume-okat és titkokat nem szabad törölni. Utána readiness, worker-életjel és a függő rendelés végállapota is ellenőrzendő.
+
 ## Szállítói kiesés
 
 Bizonyíték: `job_retry` események azonos rendelési ID-val, három próbálkozás, `failed` rendelés és `dead` feladat. A szimulátor hibamódja kontrolláltan reprodukálható:
