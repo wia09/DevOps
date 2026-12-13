@@ -1,0 +1,1 @@
+{"result": "PASS", "flow": "catalog_order_background_fulfillment_idempotency_auth", "order_id": "c7fa0982-f20f-4e93-9727-86791821a0b7", "status": "fulfilled", "attempts": 1, "duration_seconds": 0.395}

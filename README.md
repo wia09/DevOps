@@ -2,11 +2,11 @@
 
 [![GitHub CI](https://github.com/wia09/DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/wia09/DevOps/actions/workflows/ci.yml)
 
-**Beadhatósági ellenőrzés – 2026. december 13.:** friss GitHub-klónból a teljes tesztsor és az ugyanarra a tesztelt image-re futó biztonsági kapu is sikeres. A három kötelező minimum és mind a tíz értékelési terület részletes megfeleltetése a [beadhatósági jegyzőkönyvben](docs/READINESS.md), a friss gépi eredmények az [audit könyvtárban](evidence/audit-2026-12-13/review.json) találhatók.
+**Továbbfejlesztett v1.2.0 – 2026. december 13.:** 20 egységteszt, 4 CI-böngészőteszt, valódi kódverzió-rollback, kétadatbázisos helyreállítás függő munkával, és összeomlást túlélő GitOps-zárolás. A három kötelező minimum és mind a tíz értékelési terület megfeleltetése a [beadhatósági jegyzőkönyvben](docs/READINESS.md), az új gépi összefoglaló a [továbbfejlesztési bizonyítékoknál](evidence/hardening-2026-12-13/review.json) található. Az AI-dokumentáció a technikai kontrollokat és a személyes hallgatói visszajelzést külön kezeli.
 
-Repository: [wia09/DevOps](https://github.com/wia09/DevOps). A kibővített rendelési központ távoli Linux CI-je [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/48649533780), 12 egységteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote/v1.1.0](evidence/remote/v1.1.0/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
+Repository: [wia09/DevOps](https://github.com/wia09/DevOps). A kibővített rendelési központ távoli Linux CI-je [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/49122270988), 20 egységteszttel, 4 Chromium-böngészőteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote/v1.2.0](evidence/remote/v1.2.0/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
 
-A [v1.1.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.1.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/v1.1.0/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés, felületi és működési ellenőrzési eredmények külön is letölthetők.
+A [v1.2.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.2.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/v1.2.0/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés, felületi és működési ellenőrzési eredmények külön is letölthetők.
 
 Egy mobilwebáruház rendeléseit feldolgozó, helyben futtatható demonstráció. A vásárló készüléket rendel, a rendszer készletet foglal, tartós háttérfeladatot hoz létre, majd egy szállítószolgáltatás helyi szimulátorától nyugtát kér. Kiesés esetén automatikus újrapróbálás és ellenőrzött helyreállítás következik.
 
@@ -79,7 +79,9 @@ Ehhez a Docker mellett **Python 3.12+** is kell a gazdagépen; külső Python-cs
 py scripts/verify.py
 ```
 
-A script friss, egyedi nevű Compose-projektekkel és üres volume-okkal fut. Nem használja a dev vagy staging adatait. Ellenőrzi a teszteket, a teljes felhasználói utat, a szállítói hibát és helyreállítást, a külső művelet utáni workerleállást, az újralétrehozás utáni adatmegőrzést, az adatmentést és visszatöltést, a tényleges image-verzióváltást és visszaállítást. Száz HTTP-kérés válaszidejét is megméri. Végül csak az általa létrehozott tesztprojektek erőforrásait takarítja el.
+A script friss, egyedi nevű Compose-projektekkel és üres volume-okkal fut. Nem használja a dev vagy staging adatait. Ellenőrzi a teszteket, a teljes felhasználói utat, a szállítói hibát és helyreállítást, a külső művelet utáni workerleállást, az újralétrehozás utáni adatmegőrzést, az adatmentést és visszatöltést, a tényleges image-verzióváltást és visszaállítást. A korábban publikált forrásváltozat és az új receipt-funkció közti valódi viselkedésváltást is ellenőrzi (404 → 200 → 404 → 200). Mindkét adatbázist új volume-ra állítja vissza pending és processing feladattal, majd igazolja a teljesülést és a dupla feladás hiányát. Száz HTTP-kérés válaszidejét is megméri. Végül csak az általa létrehozott tesztprojektek erőforrásait takarítja el.
+
+A böngészős regresszió külön fut: `npm ci --ignore-scripts`, `npx playwright install chromium`, majd `py scripts/browser_check.py`. Ehhez fejlesztői Node.js 18+ kell; az alkalmazás futtatásához továbbra sem kell Node. A CI Linuxon a böngésző rendszerfüggőségeit is telepíti. A kiadási workflow a böngészőteszteket pontosan a publikálandó image-en futtatja. Részletek: [UI-ellenőrzés](docs/UI.md#automatizált-böngészőtesztek).
 
 A kimenet: `evidence/generated/verification.json`, teszt- és buildnaplók, alkalmazásnapló és Prometheus-metrikák. Hiba esetén nem ad sikeres eredményt; a hibát is elmenti.
 
@@ -99,7 +101,7 @@ A [helyi és távoli bizonyítékok](evidence/README.md) a repository részei. A
 2. **Bizonytalan beküldés újrapróbálása:** kapcsolatvesztés után azonos idempotenciakulcs, azonos payload és rendelési token → ugyanaz a rendelés, egyszeres készletcsökkentés. A böngésző megőrzi a bizonytalan kérést az adott munkamenetben.
 3. **Szállítói hiba és helyreállítás:** három sikertelen próbálkozás → `failed` állapot → okfeltárás → szállító helyreállítása → hitelesített adminisztrátori retry → ugyanaz a rendelés teljesül. Ellenőrzés: `maison.ops recovery`.
 
-A negyedik folyamat az adatmentésből új környezetbe történő visszaállítás. A lépések, elvárt eredmények és korlátok a [folyamatleírásban](docs/FLOWS.md) és a [runbookban](docs/RUNBOOK.md) szerepelnek.
+A további folyamatok az adatmentésből új környezetbe történő visszaállítás, a kétadatbázisos helyreállítás függő munkával, és a demó feladási bizonylat letöltése. A lépések, elvárt eredmények és korlátok a [folyamatleírásban](docs/FLOWS.md) és a [runbookban](docs/RUNBOOK.md) szerepelnek.
 
 Közvetlen HTTP-használathoz lásd az [API-leírást és másolható példát](docs/API.md).
 

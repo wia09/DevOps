@@ -1,0 +1,46 @@
+shipping-1  | {"time": 1797172778.8126767, "event": "shipping_started"}
+shipping-1  | {"time": 1797172792.889096, "event": "shipment_created", "order_id": "48d06aab-b581-461b-9d01-84ccaad11d73"}
+shipping-1  | {"time": 1797172795.4103794, "event": "shipment_created", "order_id": "ddfc3f89-5e93-4399-a6f9-485fc3f52473"}
+shipping-1  | {"time": 1797172798.942912, "event": "shipment_created", "order_id": "8d9d898f-1f76-4f78-a7a8-25662100d22f"}
+worker-1    | {"time": 1797172784.8214357, "event": "worker_started"}
+worker-1    | {"time": 1797172792.891431, "event": "job_done", "order_id": "48d06aab-b581-461b-9d01-84ccaad11d73", "attempt": 1}
+worker-1    | {"time": 1797172795.4128292, "event": "job_done", "order_id": "ddfc3f89-5e93-4399-a6f9-485fc3f52473", "attempt": 1}
+worker-1    | {"time": 1797172798.945201, "event": "job_done", "order_id": "8d9d898f-1f76-4f78-a7a8-25662100d22f", "attempt": 1}
+api-1       | {"time": 1797172778.7953172, "event": "api_started", "version": "evidence-v1"}
+api-1       | {"time": 1797172792.3932815, "event": "http_request", "request_id": "daf4c1b6-6fd5-442c-b658-3acfa7fc5b29", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.19}
+api-1       | {"time": 1797172792.7083454, "event": "order_accepted", "request_id": "c90b3bf5-a9c6-4812-b2f1-389eb9734a83", "order_id": "48d06aab-b581-461b-9d01-84ccaad11d73", "created": true}
+api-1       | {"time": 1797172792.7085423, "event": "http_request", "request_id": "c90b3bf5-a9c6-4812-b2f1-389eb9734a83", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 2.99}
+api-1       | {"time": 1797172792.7226408, "event": "http_request", "request_id": "e13f148f-c389-4d44-88b1-e270d090d162", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.93}
+api-1       | {"time": 1797172792.727398, "event": "http_request", "request_id": "ecd2fc4f-ed4d-4313-912a-c1687f8569dc", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.79}
+api-1       | {"time": 1797172794.3945816, "event": "http_request", "request_id": "cc9bf17a-e4ba-4745-83cf-451d18283983", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.96}
+api-1       | {"time": 1797172794.6273026, "event": "http_request", "request_id": "ed11e2c0-46ed-4b4f-b09e-29777987feb3", "route": "/api/orders/:id/receipt", "method": "GET", "status": 200, "duration_ms": 2.34}
+api-1       | {"time": 1797172794.827817, "event": "http_request", "request_id": "a3b55479-b008-4739-9e4b-14436bc19e63", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 4.4}
+api-1       | {"time": 1797172794.8905826, "event": "http_request", "request_id": "09b84961-798d-4d8f-b294-f1480de102a2", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.87}
+api-1       | {"time": 1797172795.0929928, "event": "order_accepted", "request_id": "8ed9863b-2c2a-4ddd-a3c2-20dc8b0575ec", "order_id": "ddfc3f89-5e93-4399-a6f9-485fc3f52473", "created": true}
+api-1       | {"time": 1797172795.09477, "event": "http_request", "request_id": "8ed9863b-2c2a-4ddd-a3c2-20dc8b0575ec", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 5.06}
+api-1       | {"time": 1797172795.134665, "event": "http_request", "request_id": "85966f76-ab79-4362-9052-99f62ca316cf", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 3.75}
+api-1       | {"time": 1797172795.21522, "event": "order_accepted", "request_id": "9855b189-3bdd-4910-bf01-867943740305", "order_id": "ddfc3f89-5e93-4399-a6f9-485fc3f52473", "created": false}
+api-1       | {"time": 1797172795.2154322, "event": "http_request", "request_id": "9855b189-3bdd-4910-bf01-867943740305", "route": "/api/orders", "method": "POST", "status": 200, "duration_ms": 1.22}
+api-1       | {"time": 1797172795.2481596, "event": "http_request", "request_id": "7dac810a-ba9b-483c-9e4a-5babe9d70908", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.19}
+api-1       | {"time": 1797172795.2905085, "event": "http_request", "request_id": "e9811412-7c26-4be9-995f-0b6eacfa7f18", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.94}
+api-1       | {"time": 1797172797.1279352, "event": "http_request", "request_id": "e06c8137-b0af-43c9-b6ee-b2c6a2a6d1f9", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.99}
+api-1       | {"time": 1797172798.1342146, "event": "http_request", "request_id": "81e1dc3a-f456-4c69-aeb0-800bfe55f4c0", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.9}
+api-1       | {"time": 1797172798.1599016, "event": "order_accepted", "request_id": "b278b33a-a65f-42de-9130-ac5481d20b88", "order_id": "ddfc3f89-5e93-4399-a6f9-485fc3f52473", "created": false}
+api-1       | {"time": 1797172798.16009, "event": "http_request", "request_id": "b278b33a-a65f-42de-9130-ac5481d20b88", "route": "/api/orders", "method": "POST", "status": 200, "duration_ms": 0.97}
+api-1       | {"time": 1797172798.1718302, "event": "http_request", "request_id": "965adda1-5f1b-482c-9a25-f752e8989f6c", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.14}
+api-1       | {"time": 1797172798.1729407, "event": "http_request", "request_id": "89cd8e67-7041-43e0-9bed-a6262a873e56", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.83}
+api-1       | {"time": 1797172798.2871168, "event": "http_request", "request_id": "bc0f62cd-b01f-46f2-96ec-a3ac9666b302", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 2.31}
+api-1       | {"time": 1797172798.3329232, "event": "http_request", "request_id": "639ac892-6074-42ee-8512-a015e4bb1307", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.02}
+api-1       | {"time": 1797172798.4400814, "event": "http_request", "request_id": "97e64f8c-c1c0-47eb-9087-731123155813", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.97}
+api-1       | {"time": 1797172798.454412, "event": "http_request", "request_id": "76d27cbc-9a20-43ea-9237-4ea8ada919ba", "route": "/api/orders", "method": "POST", "status": 404, "duration_ms": 1.19}
+api-1       | {"time": 1797172798.457172, "event": "http_request", "request_id": "58fcc7a5-f7b8-4992-80c9-ac0ed66491bd", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.66}
+api-1       | {"time": 1797172798.4618886, "event": "http_request", "request_id": "84e95100-84a8-48d7-9ef0-851575badd57", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.77}
+api-1       | {"time": 1797172798.5554643, "event": "http_request", "request_id": "8bd98815-7996-43b5-a25a-bb7c033146d6", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.88}
+api-1       | {"time": 1797172798.60137, "event": "order_accepted", "request_id": "07b8c846-d53c-4ba2-879f-12c39ac7fd3f", "order_id": "8d9d898f-1f76-4f78-a7a8-25662100d22f", "created": true}
+api-1       | {"time": 1797172798.6016345, "event": "http_request", "request_id": "07b8c846-d53c-4ba2-879f-12c39ac7fd3f", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 14.09}
+api-1       | {"time": 1797172798.6050355, "event": "http_request", "request_id": "20ae546e-dc24-4f77-8372-fc4d9dcfdf36", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.79}
+api-1       | {"time": 1797172799.6123915, "event": "http_request", "request_id": "59416d3d-c1ec-4dbe-a195-9a5249e24760", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.2}
+api-1       | {"time": 1797172799.623308, "event": "http_request", "request_id": "33e587fa-e659-40e6-aee3-c5ff9d85ec44", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.97}
+api-1       | {"time": 1797172799.624462, "event": "http_request", "request_id": "f61c54cf-91d1-480d-bcb2-79ebd926a1a0", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 3.04}
+api-1       | {"time": 1797172800.2870224, "event": "http_request", "request_id": "02e1b17a-f031-4b78-824c-8b3146dd94a2", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.97}
+api-1       | {"time": 1797172800.7962983, "event": "http_request", "request_id": "85e1a6b4-6868-4b69-ad8b-6d38f4b67cc7", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 5.62}

@@ -1,0 +1,64 @@
+{
+  "checked_utc": "2026-12-13T14:49:22.152219+00:00",
+  "result": "PASS",
+  "desired_state_commit": "e00f09bb0c947e0aa46a1e906dbe12bcd119eedb",
+  "source_commit": "bf51fa63d50f68fe08381f4038613a4129275c1a",
+  "image": "ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+  "registry_manifest_digest": "sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+  "image_config_digest": "sha256:9d86345e5d5565af7744d667fba9982eb1b4359f22c919433352eb98af38b18c",
+  "security_scanned_image_id": "sha256:9d86345e5d5565af7744d667fba9982eb1b4359f22c919433352eb98af38b18c",
+  "scanned_artifact_matches_published_artifact": true,
+  "anonymous_registry_access": true,
+  "observed_version": "v1.2.0",
+  "fulfilled_orders": [
+    {
+      "id": "3f52f156-48e4-4c66-af3a-c8d0af5199ea",
+      "status": "fulfilled",
+      "total": 249900
+    },
+    {
+      "id": "aba09c68-3e6b-4ffd-88ff-f24a269a2352",
+      "status": "fulfilled",
+      "total": 249900
+    },
+    {
+      "id": "c7fa0982-f20f-4e93-9727-86791821a0b7",
+      "status": "fulfilled",
+      "total": 249900
+    }
+  ],
+  "watch_command": [
+    "python",
+    "scripts/reconcile.py",
+    "--environment",
+    "staging",
+    "--ref",
+    "origin/main",
+    "--fetch",
+    "--watch",
+    "--interval",
+    "5"
+  ],
+  "watch_reconciliations": [
+    {
+      "result": "PASS",
+      "commit": "e00f09bb0c947e0aa46a1e906dbe12bcd119eedb",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+      "checked_utc": "2026-12-13T14:49:05.925629+00:00"
+    },
+    {
+      "result": "PASS",
+      "commit": "e00f09bb0c947e0aa46a1e906dbe12bcd119eedb",
+      "environment": "staging",
+      "image": "ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+      "checked_utc": "2026-12-13T14:49:19.258691+00:00"
+    }
+  ],
+  "automatic_stopped_api_recovery_seconds": 15.381,
+  "api_started_before_drift": "2026-12-13T14:48:40.197157954Z",
+  "api_started_after_recovery": "2026-12-13T14:49:12.692848663Z",
+  "client_downtime_observed": true,
+  "watch_process_stopped_after_test": true,
+  "data_integrity": "ok"
+}

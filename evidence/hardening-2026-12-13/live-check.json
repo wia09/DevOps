@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "source_commit": "bf51fa63d50f68fe08381f4038613a4129275c1a",
+  "served_assets_match_ci": {
+    "index.html": "9a14bd8ad7923b30bcb53273c34dfb85fa591b02e3e40cf002b6b0ac57732f0d",
+    "app.js": "e6d66499b18385a92f326ff3374615b65aad38ad73a37823a4b460b619b1f295",
+    "style.css": "0ee5a14e5f9748d190fd2151dc2c0711f01538191824c009dd47bb2b2810f67c"
+  },
+  "prometheus_target": "up",
+  "grafana_dashboard_panels": 8,
+  "scope": "read-only live checks; no incident injected into user dev environment"
+}

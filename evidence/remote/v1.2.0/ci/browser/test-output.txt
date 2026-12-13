@@ -1,0 +1,13 @@
+
+> maison-orders-verification@1.2.0 test:browser
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests-ui/orders.spec.cjs:12:1 › multi-item cart, quantities, fulfillment and actual receipt download (2.4s)
+  ✓  2 tests-ui/orders.spec.cjs:66:1 › lost response AFTER server commit, page reload and idempotent retry (3.5s)
+  ✓  3 tests-ui/orders.spec.cjs:145:1 › invalid multi-item request rolls back, corrected request fulfills (2.4s)
+  ✓  4 tests-ui/orders.spec.cjs:175:1 › mobile menu, catalog and cart remain usable without horizontal overflow (384ms)
+
+  4 passed (10.2s)

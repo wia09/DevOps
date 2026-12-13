@@ -1,0 +1,261 @@
+{
+  "started_utc": "2026-12-13T14:42:25.933171+00:00",
+  "project": "maison-check-a56e4722",
+  "checks": {
+    "unit_tests": {
+      "result": "PASS",
+      "log": "unit-tests.txt"
+    },
+    "clean_start": {
+      "result": "PASS",
+      "isolated_project": "maison-check-a56e4722"
+    },
+    "user_flow": {
+      "result": "PASS",
+      "flow": "catalog_order_background_fulfillment_idempotency_auth",
+      "order_id": "272facd4-d53d-4639-b956-8f4395222e16",
+      "status": "fulfilled",
+      "attempts": 1,
+      "duration_seconds": 0.694
+    },
+    "outage_recovery": {
+      "result": "PASS",
+      "flow": "shipping_outage_dead_letter_manual_retry",
+      "order_id": "e8b60e10-9c8c-4b04-be61-34d8dcddfc18",
+      "failed_attempts": 3,
+      "recovered_status": "fulfilled",
+      "duration_seconds": 7.033
+    },
+    "external_commit_before_worker_ack": {
+      "result": "PASS",
+      "order_id": "3e85158c-ed54-4596-beb5-143c8b1f42ec",
+      "attempts": 2,
+      "same_remote_receipt": true
+    },
+    "container_recreation_persistence": {
+      "result": "PASS",
+      "orders": 3
+    },
+    "backup_restore": {
+      "result": "PASS",
+      "backup_orders": 3,
+      "integrity": "ok",
+      "restored_orders": 3,
+      "snapshot_equal": true,
+      "rto_seconds": 14.559,
+      "rpo_orders": 0,
+      "scope": "orders database, completed jobs"
+    },
+    "version_upgrade_rollback": {
+      "result": "PASS",
+      "baseline_source_commit": "934c631ec6481c25f70d7a32909c274d523fcd01",
+      "baseline_image_id": "sha256:254e6340d9dd1905226bbcaea5fc2f6007319f87c424b0ec6c36cce26be838e9",
+      "candidate_image_id": "sha256:a73806ecbd7d1f2e94152e37b76776e0072d19c6711fa0e96b5cc6db9be4cf69",
+      "functional_change": "authenticated downloadable shipping receipt endpoint",
+      "endpoint_statuses": [
+        404,
+        200,
+        404,
+        200
+      ],
+      "order_id": "8187f3fd-e885-4f1f-9361-e3f2fc2b811b",
+      "data_preserved": true
+    },
+    "http_sample": {
+      "result": "PASS",
+      "requests": 100,
+      "errors": 0,
+      "concurrency": 1,
+      "p95_ms": 1.829
+    },
+    "metrics": {
+      "result": "PASS",
+      "file": "metrics.prom"
+    },
+    "full_system_backup_restore": {
+      "result": "PASS",
+      "snapshot_equal_before_restart": true,
+      "writers_fenced": true,
+      "restored_databases": [
+        "orders",
+        "shipping"
+      ],
+      "initial_job_states": [
+        "done",
+        "pending",
+        "processing"
+      ],
+      "queued_order_fulfilled": true,
+      "external_ack_window_recovered": true,
+      "same_external_receipt": true,
+      "duplicate_shipments": 0,
+      "stock_preserved": true,
+      "rto_seconds": 14.263,
+      "rpo_orders": 0,
+      "backup_sha256": "7627609d1c48b1d97dde7b9d112c017cd3b4cb78b945c292ab65b9d8ab1b58ef",
+      "final_snapshot": {
+        "orders": [
+          {
+            "id": "272facd4-d53d-4639-b956-8f4395222e16",
+            "status": "fulfilled",
+            "total": 249900
+          },
+          {
+            "id": "3e85158c-ed54-4596-beb5-143c8b1f42ec",
+            "status": "fulfilled",
+            "total": 249900
+          },
+          {
+            "id": "706de24f-4f96-4598-9acc-b8e9ef70d1a0",
+            "status": "fulfilled",
+            "total": 249900
+          },
+          {
+            "id": "8187f3fd-e885-4f1f-9361-e3f2fc2b811b",
+            "status": "fulfilled",
+            "total": 129900
+          },
+          {
+            "id": "e397127b-ecb5-4ea5-808d-27ee5d03f3ca",
+            "status": "fulfilled",
+            "total": 249900
+          },
+          {
+            "id": "e8b60e10-9c8c-4b04-be61-34d8dcddfc18",
+            "status": "fulfilled",
+            "total": 249900
+          }
+        ],
+        "stocks": [
+          {
+            "sku": "phone-a",
+            "stock": 19
+          },
+          {
+            "sku": "phone-b",
+            "stock": 15
+          },
+          {
+            "sku": "phone-c",
+            "stock": 5
+          }
+        ],
+        "jobs": [
+          {
+            "order_id": "272facd4-d53d-4639-b956-8f4395222e16",
+            "state": "done",
+            "attempts": 1,
+            "shipment": "SHIP-0bf37126-1509-45bf-bc21-95a964657c03"
+          },
+          {
+            "order_id": "3e85158c-ed54-4596-beb5-143c8b1f42ec",
+            "state": "done",
+            "attempts": 2,
+            "shipment": "SHIP-a51c6610-bf0f-4c97-8e9c-2f8925115494"
+          },
+          {
+            "order_id": "706de24f-4f96-4598-9acc-b8e9ef70d1a0",
+            "state": "done",
+            "attempts": 2,
+            "shipment": "SHIP-e7b6fc7b-cd8c-4418-8ef4-70ada1e0ef21"
+          },
+          {
+            "order_id": "8187f3fd-e885-4f1f-9361-e3f2fc2b811b",
+            "state": "done",
+            "attempts": 1,
+            "shipment": "SHIP-0eda0a22-ab2f-4a26-af12-f116081104f0"
+          },
+          {
+            "order_id": "e397127b-ecb5-4ea5-808d-27ee5d03f3ca",
+            "state": "done",
+            "attempts": 1,
+            "shipment": "SHIP-6bb258c7-96e9-4555-9aa1-d0feb02e7977"
+          },
+          {
+            "order_id": "e8b60e10-9c8c-4b04-be61-34d8dcddfc18",
+            "state": "done",
+            "attempts": 1,
+            "shipment": "SHIP-b8c9b5b8-9a33-4549-afa9-78f222f14b29"
+          }
+        ],
+        "shipments": [
+          {
+            "order_id": "272facd4-d53d-4639-b956-8f4395222e16",
+            "id": "SHIP-0bf37126-1509-45bf-bc21-95a964657c03"
+          },
+          {
+            "order_id": "3e85158c-ed54-4596-beb5-143c8b1f42ec",
+            "id": "SHIP-a51c6610-bf0f-4c97-8e9c-2f8925115494"
+          },
+          {
+            "order_id": "706de24f-4f96-4598-9acc-b8e9ef70d1a0",
+            "id": "SHIP-e7b6fc7b-cd8c-4418-8ef4-70ada1e0ef21"
+          },
+          {
+            "order_id": "8187f3fd-e885-4f1f-9361-e3f2fc2b811b",
+            "id": "SHIP-0eda0a22-ab2f-4a26-af12-f116081104f0"
+          },
+          {
+            "order_id": "e397127b-ecb5-4ea5-808d-27ee5d03f3ca",
+            "id": "SHIP-6bb258c7-96e9-4555-9aa1-d0feb02e7977"
+          },
+          {
+            "order_id": "e8b60e10-9c8c-4b04-be61-34d8dcddfc18",
+            "id": "SHIP-b8c9b5b8-9a33-4549-afa9-78f222f14b29"
+          }
+        ],
+        "shipping_fault": 0,
+        "integrity": "ok"
+      }
+    }
+  },
+  "source_hashes": {
+    ".github/workflows/ci.yml": "7a69d0ba39d81c2b3033dd5ec749a350b8360ffed47b521f68c6eed682952b2f",
+    ".github/workflows/release.yml": "b0229f34235ee843dbc500c5e4b0999d7273e6977d23580e83bf6383c1d6d8a3",
+    "deploy/dev.env": "34188584b12457d362c547b2bd4e31a980eca5024d1b677d59861a119fbfce5e",
+    "deploy/dev.json": "9306b602e05aaa416b64de035cacc8eb3857533668d00c0ef609711705e4b681",
+    "deploy/staging.env": "fd5576fe3fdd9c1daeeb86d66799cb89277541c58d1c2ab7dee7c0ef9bb71ed0",
+    "deploy/staging.json": "987e109d9c08a3144da85650e07e7072c30e07e9f2a5c8533814d964eac9b652",
+    "maison/__init__.py": "e1e995a9eead79b444cfb02aeb55cb22e74d49b25c127c39a52561cc839f11f2",
+    "maison/api.py": "c495bceb8aacccbf34641a7944aae6373e7eca7dcab464885c629f66dcc5da62",
+    "maison/common.py": "d066d5764a9b1422fa5c3369791f97289e3e64df165ce75c7e81ca50bec9d1b4",
+    "maison/db.py": "8af3319474b12fd71812eed6f4f6f17d8737f2a4acfb58c5d3aba6d67a10bf08",
+    "maison/health.py": "fcdf73903d15b25fd3e935b23c8e4c3bc110592db998301e398b1d235dcf65f9",
+    "maison/ops.py": "a973ceb47479dcff5bbaeac4afb4ce3602dbd0ad2faceb989bcd6086c83790e9",
+    "maison/recovery.py": "774e6e94fe7d78f75a87d7b33e2732e5cabc0259214ab4a0919a2edb77d28d1e",
+    "maison/shipping.py": "c2394d800668930b612f849b8bfe2696a5e0c1e06b8735391f4cb810920c6b35",
+    "maison/static/app.js": "e6d66499b18385a92f326ff3374615b65aad38ad73a37823a4b460b619b1f295",
+    "maison/static/index.html": "9a14bd8ad7923b30bcb53273c34dfb85fa591b02e3e40cf002b6b0ac57732f0d",
+    "maison/static/style.css": "0ee5a14e5f9748d190fd2151dc2c0711f01538191824c009dd47bb2b2810f67c",
+    "maison/worker.py": "1acd89a9328b1b1e889cd2ad7cac15cd9b64f27efbd49d32207d2d3b78d2f309",
+    "monitoring/alerts.yml": "83bc8d9cad6af74545d925c761a25d8226df9b26d16d2a4896aa40dc35db4088",
+    "monitoring/grafana/dashboards/maison.json": "2a8d3d0fb220d7792f3e2f6fac4cfb2777693722d4c8b99bc23e716da650de4d",
+    "monitoring/grafana/provisioning/dashboards/default.yml": "45c4a5eb457276b19478ae90121f1e0c17c9c5a7eee692de5429186fadfe0d83",
+    "monitoring/grafana/provisioning/datasources/default.yml": "bef64237e5ede7d38b9c7198b5de57ba5b66fe9735a2bbd9f1085cf3c9a9200a",
+    "monitoring/prometheus.yml": "150d0453f04af01aeb96a55547f9d5ba82eae307651ed5dd73993ecee4bfdfb9",
+    "scripts/bootstrap.sh": "25f09ae20482c75a88194ebf3e66f7e148f68bf6e376c98def56ca4d9cbfc774",
+    "scripts/browser_check.py": "23365f40485913baa8d3ff2270352df27bffb8822ce45268971991ee659687a7",
+    "scripts/check_monitoring.py": "375f4dae3bb833211ca2cf808ec1d83b86fd11b385757693fa9f5b5ee299b7e5",
+    "scripts/dev.ps1": "e69a4bd2530f0d982d15f5d87eb151e6412fd61828113f25af7940484c51f6e0",
+    "scripts/docker_support.py": "b154095210af8ba0d058ce01cdf54b1275537449f0e20254cd040d7e09d91782",
+    "scripts/reconcile.py": "c9b6e6ebfeb9fb5406db62f08aeb29d6d5cfb0735e322541173ed78d9531d648",
+    "scripts/security.py": "9aa870d5b77d12591f8bd258ef3d16cf17b7d8e332988f56502fb0eeb94b26f7",
+    "scripts/verify.py": "54e197040308478fc5a51d82ea19052c6a8a4b9e51e011ff97b89dd59cf44df5",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_domain.py": "6e49329eee641eccfb71b9c6a0b4b8362c65d1eeedc4ed4e1c978ce24fc0dab3",
+    "tests/test_reconcile.py": "60063f67c8527cebcddebeeb4ab6f3adaaa436e238715e931e6f09413a6aed26",
+    "tests/test_restore.py": "76cf8c5cfc2ed1f905fe992aed630842a3d56f86bbc7136201a7f758abb6ead2",
+    "tests/test_secrets.py": "9729c58dbdc688ce5486e925d6a3ca5ef077bbce8d259306ddb6befc5be6da0f",
+    "tests/test_system_recovery.py": "c511fd947a3c20bd2183802551f3a925d1e9abb0d6f69d1ec967d27d576783c8",
+    "tests-ui/orders.spec.cjs": "c323cf1ff35f5dc06fab0ce6fc1f498c48e9fa446528dbc7f8ee14efc57726b7",
+    "Dockerfile": "63a93fa7d485dd1485cb598b91f56998b3de26f2eed0258ca1da90e59fd4ad48",
+    "compose.yaml": "5f00a87cd4259bfdfa29bcd906c6cf77ae0d01c4faaa0748f85444f59418f3f4",
+    "compose.monitoring.yaml": "b60264fd0b83310a2a463cfa75d93ed965d1e401070b330ce1c97747f0a57ae8",
+    "package.json": "971a11b907d4df4960a057d958f267968bd0055e843a3305a96b142d5b5d7bf7",
+    "package-lock.json": "cde984842c58f350f4506b7d4a3c6a22f2250c4ec0c9a077e9dc976eff6effe6",
+    "playwright.config.cjs": "5cee018e2075f4b20c1906751352416ed82c3e5dcc0d0e8abf9aeb0530421d31"
+  },
+  "image_id": "sha256:a73806ecbd7d1f2e94152e37b76776e0072d19c6711fa0e96b5cc6db9be4cf69",
+  "result": "PASS",
+  "finished_utc": "2026-12-13T14:45:50.575424+00:00"
+}

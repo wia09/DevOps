@@ -2,17 +2,17 @@
 
 ## Végrehajtott kiadás
 
-Az aktuális `v1.1.0` forráscommitja `934c631ec6481c25f70d7a32909c274d523fcd01`. A [CI](https://github.com/wia09/DevOps/actions/runs/48649533780) és a [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/48650284858) sikeres. A workflow az `a06a8a2f80e765123781e39560974f08b6375d36` botcommittal frissítette a staging kívánt állapotát. A korábbi `v1.0.0` történeti kiadásként megmarad.
+Az aktuális `v1.2.0` forráscommitja `bf51fa63d50f68fe08381f4038613a4129275c1a`. A [CI](https://github.com/wia09/DevOps/actions/runs/49122270988) és a [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/49123073754) sikeres. A workflow az `e00f09bb0c947e0aa46a1e906dbe12bcd119eedb` botcommittal frissítette a staging kívánt állapotát. A korábbi v1.0.0 és v1.1.0 történeti kiadásként megmarad.
 
 Publikált, anonim letöltéssel ellenőrzött artifact:
 
 ```text
-ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3
+ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3
 ```
 
-A `deploy/staging.json` ezt az image-et írja elő; a december 10-i telepítési és rendelési próba ennek futását igazolta. Indított staging mellett a verzió visszaolvasható a `http://localhost:8082/readyz` végponton. A release-image konfigurációs digestjét a registry manifestjéből is összevetjük a scanner döntésében szereplő image-ID-val; így a publikált és vizsgált artifact azonossága ellenőrizhető. A korábbi sikeres próba nem jelenti azt, hogy a helyi konténerek folyamatosan futnak.
+A `deploy/staging.json` ezt az image-et írja elő; a december 13-i telepítési és rendelési próba ennek futását igazolta. Indított staging mellett a verzió visszaolvasható a `http://localhost:8082/readyz` végponton. A release-image konfigurációs digestjét a registry manifestjéből is összevetjük a scanner döntésében szereplő image-ID-val; így a publikált és vizsgált artifact azonossága ellenőrizhető. A korábbi sikeres próba nem jelenti azt, hogy a helyi konténerek folyamatosan futnak.
 
-A [GitHub Release](https://github.com/wia09/DevOps/releases/tag/v1.1.0) a forrásverzióhoz ad tartós kiadási hivatkozást. A letöltött CI/release artifactokat az `evidence/remote/v1.1.0` is megőrzi, azok SHA-256 értékét letöltéskor ellenőriztük.
+A [GitHub Release](https://github.com/wia09/DevOps/releases/tag/v1.2.0) a forrásverzióhoz ad tartós kiadási hivatkozást. A letöltött CI/release artifactokat az `evidence/remote/v1.2.0` is megőrzi, azok SHA-256 értékét letöltéskor ellenőriztük.
 
 ## Artifact útja
 
@@ -38,9 +38,9 @@ Előfeltétel: a kód `main` ágon fent van, a GitHub Actions engedélyezett, a 
 
 ```powershell
 # Példa egy KÉSŐBBI kiadásra, sikeres ellenőrzés és main push után.
-# A v1.1.0 már létezik; azt nem szabad újra létrehozni vagy mozgatni.
-git tag v1.2.0
-git push origin v1.2.0
+# A v1.2.0 már létezik; azt nem szabad újra létrehozni vagy mozgatni.
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
 A tag workflow ellenőrzi, hogy a commit a `main` része, majd a kapuk után publikál. A staging manifestet GitHub-tokenes botcommit frissíti. A `[skip ci]` azért alkalmazható erre az egy manifestmódosításra, mert a publikált artifactot már ugyanebben a release jobban ellenőriztük. Védett `main` ág esetén a botpush elutasítható; ilyenkor a kívánt állapotot review-zott PR-en kell frissíteni. A helyi alapműködés ezt nem igényli.
@@ -62,11 +62,19 @@ GitOps mellett egy környezetnek egy tulajdonosa van. Ne futtass ugyanarra a sta
 
 A folyamatot a lokális evidence külön rögzíti. A GitOps-pull nem jelent internetes hozzáférést a helyi Docker daemonhoz.
 
-A `v1.1.0` kiadáson a `--watch --fetch --interval 5` móddal is végrehajtottuk a próbát: a manuálisan leállított staging API-t a következő egyeztetés automatikusan visszahozta, 15,863 másodperces ellenőrzött helyreállítási idővel. A megőrzött [registry/GitOps bizonyíték](../evidence/remote/v1.1.0/gitops-registry.json) tartalmazza a két egyeztetést, a konténer eltérő indulási időpontjait, a sikeres readiness eredményt és az adatbázis integritását. A teszt végén a watch folyamatot leállítottuk; tartós követéshez a dokumentált parancsot futtatni kell.
+A `v1.2.0` kiadáson a `--watch --fetch --interval 5` móddal is végrehajtottuk a próbát: a manuálisan leállított staging API-t a következő egyeztetés automatikusan visszahozta, 15,381 másodperces ellenőrzött helyreállítási idővel. A megőrzött [registry/GitOps bizonyíték](../evidence/remote/v1.2.0/gitops-registry.json) tartalmazza a két egyeztetést, a konténer eltérő indulási időpontjait, a sikeres readiness eredményt és az adatbázis integritását. A teszt végén a watch folyamatot leállítottuk; tartós követéshez a dokumentált parancsot futtatni kell.
 
 ## Verzióváltás és rollback
 
-A `scripts/verify.py` két tényleges image-et épít `evidence-v1` és `evidence-v2` verzióval. Feltelepíti a másodikat, readinessből visszaolvassa a verziót, visszatér az elsőhöz, majd összehasonlítja a rendeléseket és készletet. Nem pusztán tagnevet ír át.
+A `scripts/verify.py` a publikált `v1.1.0` konkrét `934c631ec6481c25f70d7a32909c274d523fcd01` forráscommitját archiválja és külön baseline image-et épít belőle. Az új alkalmazáskódban már létezik a hitelesített `/api/orders/{id}/receipt` funkció, a baseline-ban még nincs. A próba ugyanazon rendelésen és tartós adatokkal ellenőrzi a régi → új → régi → új futást: a végpont HTTP-státuszai rendre **404 → 200 → 404 → 200**. A rendelések és készletek végig megmaradnak. A baseline Git-objektum miatt a CI teljes Git-előzményt kér (`fetch-depth: 0`).
+
+## A controller megszakítása és zárolása
+
+A környezetenkénti `.runtime/gitops/<environment>.lock` most operációs rendszer által felügyelt fájlzár. Windows alatt `msvcrt.locking`, Linux alatt `fcntl.flock` működik. A zárolófájl megmaradása normális: a tulajdonjogot a kernel tartja, és a folyamat kényszerített megszűnésekor is elengedi. Élő vezérlő mellett a zárfájlt tilos törölni: az új fájlnévhez tartozó másik inode párhuzamos vezérlőt engedhetne be.
+
+A `tests/test_reconcile.py` valódi gyermekfolyamattal ellenőrzi a kizárást, megöli a zároló folyamatot, majd ugyanazon fájlnév mellett új zárolást vesz fel. Külön próba ellenőrzi a kivétel utáni feloldást és a külső parancs időkorlátját. A Git-archívum ideiglenes könyvtárban készül, és csak teljes kibontás után kapja meg az új `snapshots-v2/<commit>` nevet. Félbemaradt kibontás nem lesz érvényes cache-találat.
+
+Régi verzióról frissítéskor egy korábbi, **könyvtárként** létrehozott zár külön migrációt igényel. Előbb állíts le minden régi controllert, ellenőrizd, hogy valóban nincs futó példány, majd csak az üres régi zárkönyvtárat távolítsd el. A program ezt nem törli automatikusan, mert a régi formátumból nem állapítható meg biztonságosan a tulajdonos. A külső parancsok 300 másodperces időkorlátot kapnak.
 
 Élesebb GitOps-folyamatban a tartós rollback a kívánt állapot rossz commitjának visszavonása:
 

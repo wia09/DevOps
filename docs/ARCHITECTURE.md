@@ -70,6 +70,8 @@ A CI a kódot és artifactot ellenőrzi; a release automatizmus frissíti a kív
 
 **Korlát:** a vezérlő nem magas rendelkezésreállású platform, és alapértelmezetten csak a futtatása alatt egyeztet. Hibás desired state esetén hibával jelez, nem írja át önállóan a Git-történetet. Tartós rollbackhez a kívánt állapot Git-revertje kell.
 
+A továbbfejlesztett zárolás kernel által tartott fájlzár, amely a folyamat megszűnésével automatikusan oldódik. A Git-archívum csak teljes kibontás után kap végleges nevet. A böngészőtesztek fejlesztői Node/Playwright-függőségei külön lockfile-ban vannak; nem kerülnek az alkalmazásimage-be. A `maison.recovery` a két adatbázist leállított adatírók mellett együtt menti és új volume-okra tölti vissza; ez a helyi szállítószimulátor teljes állapotát is bevonja a bizonyított restore-határba.
+
 ## ADR-005 – Titkok és artifact biztonsága
 
 Az admin API és a szállító szimulátora legalább 32 karakteres generált bearer titkot kér. Titok nem szerepel environment értékben, image-build argumentumban vagy Gitben. A rendelési tokeneket a kliens generálja; a DB csak hash-t tárol. A konténerek UID 10001 alatt, read-only root filesystemmel, capabilityk nélkül futnak. A valódi DB- és integrációs hozzáférések nem szükségesek.

@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-12-13T14:49:52.671023+00:00",
+  "id": 480512101,
+  "url": "https://github.com/wia09/DevOps/releases/tag/v1.2.0",
+  "tag": "v1.2.0",
+  "assets": [
+    {
+      "name": "browser-verification.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/browser-verification.json",
+      "size": 453,
+      "digest": "sha256:5595e2755303f61a32d5b055a2fe789c7777fc6207201973152eeed0c076d77f"
+    },
+    {
+      "name": "ci-verification.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/ci-verification.json",
+      "size": 10807,
+      "digest": "sha256:1d2fdacb5a6258a4726d9bc8d72b570124d1f5dadbd7116cff1db119c7931905"
+    },
+    {
+      "name": "gitops-registry.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/gitops-registry.json",
+      "size": 2296,
+      "digest": "sha256:52e035b86198e985feb12cc8b44ba98bc65b85a49c394fd04b151bba9b83fb68"
+    },
+    {
+      "name": "receipt-ui-review.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/receipt-ui-review.json",
+      "size": 369,
+      "digest": "sha256:222bc6c2ccd9907eb9d591eb3a368ceeae4afa8bc1f61fabd4358b350a22d79a"
+    },
+    {
+      "name": "sbom.cdx.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/sbom.cdx.json",
+      "size": 50908,
+      "digest": "sha256:13d78f322e4f76298f122aa38f0a3a98f3e0bff2f05ebebaae9eaf7f61d4f2d9"
+    },
+    {
+      "name": "security-decision.json",
+      "url": "https://github.com/wia09/DevOps/releases/download/v1.2.0/security-decision.json",
+      "size": 379,
+      "digest": "sha256:52a3860167a63d05a629b64f680c4b57a3f860c90263624f61826c660a3f8fdf"
+    }
+  ]
+}

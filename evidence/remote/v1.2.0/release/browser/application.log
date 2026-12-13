@@ -1,0 +1,46 @@
+worker-1  | {"time": 1797173256.245862, "event": "worker_started"}
+worker-1  | {"time": 1797173263.883629, "event": "job_done", "order_id": "d0e2620a-69c1-4c2c-bf15-84448a442c93", "attempt": 1}
+worker-1  | {"time": 1797173266.4643865, "event": "job_done", "order_id": "f7129402-a216-43ab-a330-3dd470917a57", "attempt": 1}
+worker-1  | {"time": 1797173269.9955103, "event": "job_done", "order_id": "7b3c56cc-eb68-46c6-8c6a-2c90b474a951", "attempt": 1}
+api-1     | {"time": 1797173250.2125597, "event": "api_started", "version": "v1.2.0"}
+api-1     | {"time": 1797173263.413715, "event": "http_request", "request_id": "36be3942-11bc-4588-b6c5-7f8bcc14e8e0", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.95}
+api-1     | {"time": 1797173263.7774217, "event": "order_accepted", "request_id": "fbe7799d-132e-4853-8503-7f85e8fafc42", "order_id": "d0e2620a-69c1-4c2c-bf15-84448a442c93", "created": true}
+api-1     | {"time": 1797173263.7776847, "event": "http_request", "request_id": "fbe7799d-132e-4853-8503-7f85e8fafc42", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 4.34}
+api-1     | {"time": 1797173263.790827, "event": "http_request", "request_id": "865314c2-729a-4fbe-b614-b9bde92ea9d8", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.27}
+api-1     | {"time": 1797173263.7973351, "event": "http_request", "request_id": "3fe94150-2cda-4e54-b6fa-58988bd16c8b", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.9}
+api-1     | {"time": 1797173265.4119198, "event": "http_request", "request_id": "c060ad75-b36f-4fbf-909b-69ad0dc8a554", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.98}
+api-1     | {"time": 1797173265.7055178, "event": "http_request", "request_id": "02aa7694-87c9-45b5-a28b-b22cf2d56134", "route": "/api/orders/:id/receipt", "method": "GET", "status": 200, "duration_ms": 1.13}
+api-1     | {"time": 1797173265.8835104, "event": "http_request", "request_id": "63ccac9e-20ad-43d6-ae06-4d35a1f761be", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 2.58}
+api-1     | {"time": 1797173265.9444187, "event": "http_request", "request_id": "294ad1a6-f1e3-4699-9645-fa4c01bc9903", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.9}
+api-1     | {"time": 1797173266.1347117, "event": "order_accepted", "request_id": "222a5996-7466-476c-9168-1fa648401b3a", "order_id": "f7129402-a216-43ab-a330-3dd470917a57", "created": true}
+api-1     | {"time": 1797173266.135249, "event": "http_request", "request_id": "222a5996-7466-476c-9168-1fa648401b3a", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 6.08}
+api-1     | {"time": 1797173266.1721325, "event": "http_request", "request_id": "cc639745-a52b-4c07-8022-716fbe313613", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.1}
+api-1     | {"time": 1797173266.252055, "event": "order_accepted", "request_id": "bb2c1cfa-56b9-4580-a906-d6f1f3a4a6c5", "order_id": "f7129402-a216-43ab-a330-3dd470917a57", "created": false}
+api-1     | {"time": 1797173266.2524462, "event": "http_request", "request_id": "bb2c1cfa-56b9-4580-a906-d6f1f3a4a6c5", "route": "/api/orders", "method": "POST", "status": 200, "duration_ms": 1.43}
+api-1     | {"time": 1797173266.286332, "event": "http_request", "request_id": "39844a35-1bd5-4736-82e7-d974b98c16c3", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 21.07}
+api-1     | {"time": 1797173266.2969353, "event": "http_request", "request_id": "7672f5de-292a-4721-bd31-1d7bc13779df", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.1}
+api-1     | {"time": 1797173268.1717038, "event": "http_request", "request_id": "797f069b-0fa1-430f-8b5a-1bd6e01c4a2b", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.0}
+api-1     | {"time": 1797173269.1621854, "event": "http_request", "request_id": "e3261c2d-219a-4e29-86d8-23ef16386c67", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.94}
+api-1     | {"time": 1797173269.1959093, "event": "order_accepted", "request_id": "bd381ca7-25ac-4235-8a4a-4ecb3414473b", "order_id": "f7129402-a216-43ab-a330-3dd470917a57", "created": false}
+api-1     | {"time": 1797173269.1961823, "event": "http_request", "request_id": "bd381ca7-25ac-4235-8a4a-4ecb3414473b", "route": "/api/orders", "method": "POST", "status": 200, "duration_ms": 1.02}
+api-1     | {"time": 1797173269.2065034, "event": "http_request", "request_id": "b49a8b0a-3fa3-4a71-9037-9768e768baf9", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.79}
+api-1     | {"time": 1797173269.2080574, "event": "http_request", "request_id": "ed44471d-346c-4e67-a874-a88bbe5898dd", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 2.13}
+api-1     | {"time": 1797173269.3578238, "event": "http_request", "request_id": "44b60334-071b-4292-b9e1-266ba8a01ec6", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 4.04}
+api-1     | {"time": 1797173269.41457, "event": "http_request", "request_id": "d1ffa851-6388-4732-be42-c8beca028655", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.89}
+api-1     | {"time": 1797173269.5242238, "event": "http_request", "request_id": "aeef5d4c-cda4-442e-88aa-98210bedede4", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.16}
+api-1     | {"time": 1797173269.537429, "event": "http_request", "request_id": "caf82ddf-89b1-41fd-b9dd-2b32b81ff79c", "route": "/api/orders", "method": "POST", "status": 404, "duration_ms": 0.96}
+api-1     | {"time": 1797173269.5407662, "event": "http_request", "request_id": "1886c515-5176-4543-8e40-123660cd7a43", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.74}
+api-1     | {"time": 1797173269.5462768, "event": "http_request", "request_id": "af9bec9f-b8ce-44e4-a556-faf3ddd26698", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 1.32}
+api-1     | {"time": 1797173269.643305, "event": "http_request", "request_id": "3419fa9b-6d18-4a6e-8255-26d3cd17dc46", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 0.94}
+api-1     | {"time": 1797173269.693929, "event": "order_accepted", "request_id": "54ff657c-6f9d-4953-a756-ebdd227bd1a1", "order_id": "7b3c56cc-eb68-46c6-8c6a-2c90b474a951", "created": true}
+api-1     | {"time": 1797173269.694239, "event": "http_request", "request_id": "54ff657c-6f9d-4953-a756-ebdd227bd1a1", "route": "/api/orders", "method": "POST", "status": 201, "duration_ms": 4.23}
+api-1     | {"time": 1797173269.7050178, "event": "http_request", "request_id": "b2732488-f605-4ee2-827d-911b32a13a13", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.83}
+api-1     | {"time": 1797173270.7113984, "event": "http_request", "request_id": "a7cc90ef-664a-458d-aab2-f5e985df09a4", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.01}
+api-1     | {"time": 1797173270.7206302, "event": "http_request", "request_id": "9a026fc3-8a95-4433-a5e5-8ac77ffef7fd", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 2.21}
+api-1     | {"time": 1797173270.7217433, "event": "http_request", "request_id": "4eb4907b-feb9-49ae-80b0-73520caa017d", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 2.61}
+api-1     | {"time": 1797173271.3565269, "event": "http_request", "request_id": "d9468cda-a04d-4f69-832c-aa1113527889", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 1.03}
+api-1     | {"time": 1797173271.8371184, "event": "http_request", "request_id": "c0151d0f-fece-43b1-94a6-523ac6de633f", "route": "/api/products", "method": "GET", "status": 200, "duration_ms": 2.16}
+shipping-1  | {"time": 1797173250.26185, "event": "shipping_started"}
+shipping-1  | {"time": 1797173263.8797905, "event": "shipment_created", "order_id": "d0e2620a-69c1-4c2c-bf15-84448a442c93"}
+shipping-1  | {"time": 1797173266.4611332, "event": "shipment_created", "order_id": "f7129402-a216-43ab-a330-3dd470917a57"}
+shipping-1  | {"time": 1797173269.9924114, "event": "shipment_created", "order_id": "7b3c56cc-eb68-46c6-8c6a-2c90b474a951"}

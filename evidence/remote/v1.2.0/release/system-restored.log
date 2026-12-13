@@ -1,0 +1,8 @@
+api-1       | {"time": 1797173138.0984204, "event": "api_started", "version": "evidence-v1"}
+api-1       | {"time": 1797173149.4867618, "event": "http_request", "request_id": "f30d57ee-8ffc-4d07-8776-6d7bf5d59d6c", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.99}
+api-1       | {"time": 1797173149.4886882, "event": "http_request", "request_id": "dbdde9df-3f25-4f78-8e87-1ad2d0ff2e1a", "route": "/api/orders/:id", "method": "GET", "status": 200, "duration_ms": 0.83}
+shipping-1  | {"time": 1797173138.0685675, "event": "shipping_started"}
+shipping-1  | {"time": 1797173144.7233331, "event": "shipment_created", "order_id": "e397127b-ecb5-4ea5-808d-27ee5d03f3ca"}
+worker-1    | {"time": 1797173144.1857018, "event": "worker_started"}
+worker-1    | {"time": 1797173144.2162707, "event": "job_done", "order_id": "706de24f-4f96-4598-9acc-b8e9ef70d1a0", "attempt": 2}
+worker-1    | {"time": 1797173144.7265625, "event": "job_done", "order_id": "e397127b-ecb5-4ea5-808d-27ee5d03f3ca", "attempt": 1}

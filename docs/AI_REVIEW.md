@@ -49,8 +49,28 @@ A bemutatófelület bővítésekor külön szakmai ellenőrzés történt:
 | 2026-12-10 | A felhasználó részletesebb, bemutatható alkalmazást kért | Öt nézet, kosár, követés, műhelyfolyamatok, böngészős bejárás, javított rollback-teszt |
 | 2026-12-10 | A kibővített felület ellenőrzése és kiadása | Új teljes helyi és távoli ellenőrzés, v1.1.0, azonosított artifact, staging rendelés és GitOps-helyreállítás |
 | 2026-12-13 | Beadhatóság ellenőrzése a kiírás minden területére | Friss GitHub-klón, sikeres teljes tesztsor, friss security-kapu/SBOM, titok- és Git-előzmény-ellenőrzés; régi kiadási dokumentációhivatkozások javítása, alkalmazáskód módosítása nélkül |
+| 2026-12-13 | A korábbi pontlevonások műszaki okainak kezelése | 20 egységteszt, 4 CI-böngészőteszt, tényleges kódverzió-rollback, teljes kétadatbázisos restore és kényszerített folyamatleállítást kezelő fájlzár; személyes hallgatói visszajelzés külön bekérve |
 
 Jól használható feladatmegfogalmazás: „Ellenőrizd, hogy a többtételes rendelés második tételének hibája az első készletcsökkentését is visszagörgeti.” Ez cáfolható és konkrét tesztet eredményez. Túl általános megfogalmazás: „legyen biztonságos és működjön minden” – ebből nem derül ki a fenyegetés, a rendszerhatár vagy az elfogadási feltétel. Ezek szakmai példák, nem kitalált, szó szerinti beszélgetésidézetek.
+
+## 2026. december 13-i szakmai kontroll a továbbfejlesztéshez
+
+Az alábbi elemzés és a kódmódosítás AI-támogatással készült. A mérések és regressziós tesztek technikai bizonyítékok; nem személyes hallgatói nyilatkozatok.
+
+| Vizsgált javaslat | Kritikus ellenőrzés és döntés |
+| --- | --- |
+| PID-fájllal vagy a régi zárkönyvtár automatikus törlésével kezeljük a controller halálát | Elutasítva: elavult PID és párhuzamos újraindítás versenyhelyzetet okozhat. Kernel által tartott, megmaradó fájlzár készült; külön gyermekfolyamat, kizárás, kényszerített leállítás és újrafoglalás teszteli. |
+| Feloldáskor töröljük a zárfájlt | Elutasítva: POSIX alatt másik inode-on új zárolás jöhet létre. A fájl megmarad, csak a kernel-lock oldódik. |
+| Az archívum kicsomagolása után elég az útvonal létezését vizsgálni | Javítva: kizárólag teljes kibontás után történik átnevezés a végleges snapshot névre; egy megszakadt kibontás nem érvényes cache. |
+| Két azonos kódú, eltérő verziócímkéjű image elég erős rollback-bizonyíték | Megerősítve: a korábban publikált forráscommit és az új, tényleges API-funkciót tartalmazó kód közti 404/200/404/200 viselkedést és adatmegőrzést ellenőrizzük. |
+| Két külön SQLite online backup automatikusan konzisztens rendszermentés | Elutasítva: a két adatbázis közben változhat. A teljes teszt mindhárom eredeti adatírót leállítja, új cél-volume-okat használ, és az eredeti adatírókat nem indítja újra a visszaállított rendszer mellett. |
+| A várakozó feladat visszaállítása után elég a DB integritása | Elutasítva: a szállítói nyugta és a worker folytatása is fontos. A teszt pending és processing állapotból valódi teljesülést, nyugtaazonosságot, változatlan készletet és nulla dupla feladást ellenőriz. |
+| A megszakadt beküldést elég egy 503-as mock válasszal tesztelni | Megerősítve: a böngészőteszt előbb az igazi API-tól kap 201-et, majd a kliens válaszát megszakítja. Reload után ellenőrzi a kulcs/tartalom megőrzését, azonos ID-t, 200-as ismétlést és egyszeres készletcsökkentést. |
+| A teszt SQLite context managere lezárja a natív kapcsolatot | Az új teszt első Windows-futása ismét nyitott fájlt jelzett. A teszt a már igazolt, explicit close-t végző `db.Connection` factoryt használja; a következő futás sikeres. A produkciós mentőmodul eleve `contextlib.closing`-gal zár. |
+
+Rövid megértési segédlet, **AI által írt magyarázatként**: az idempotenciakulcs az eredeti kérés ujjlenyomatához és hozzáféréséhez kötődik, ezért az ismétlés nem új rendelés. A külső nyugta és a helyi ACK közötti hibaablakot a lejáró lease és a szállító rendelési ID-alapú idempotenciája kezeli. A Compose egyetlen helyi host infrastruktúráját kezeli; többgépes skálázást nem állítunk.
+
+A hallgatói saját megállapítások számára külön visszajelzést kértünk. Ilyen válasz hiányában nem írjuk azt, hogy a hallgató személyes átolvasása már megtörtént, és nem töltünk ki helyette személyes önértékelést.
 
 ## Hallgatói ellenőrzés beadás előtt
 

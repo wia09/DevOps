@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-12-13T14:39:16.392180+00:00",
+  "image": "sha256:24e990bdb60489e38dfc89e369087456cd3282eaea71920346d36ddda4599654",
+  "isolated_project": "maison-browser-cb3d3b58",
+  "result": "PASS",
+  "passed": 4,
+  "failed": 0,
+  "retried": 0,
+  "flows": [
+    "multi_item_checkout_and_receipt_download",
+    "response_lost_after_commit_reload_idempotent_retry",
+    "invalid_transaction_correction",
+    "mobile_menu_cart_layout"
+  ],
+  "finished_utc": "2026-12-13T14:40:11.836772+00:00"
+}

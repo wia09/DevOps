@@ -1,0 +1,162 @@
+{
+  "source_commit": "bf51fa63d50f68fe08381f4038613a4129275c1a",
+  "technical_result": "PASS",
+  "same_verified_browser_tested_and_scanned_image": true,
+  "unit_tests_passed": 20,
+  "browser_tests_passed": 4,
+  "browser_tests_retried": 0,
+  "rollback_statuses": [
+    404,
+    200,
+    404,
+    200
+  ],
+  "full_system_restore": {
+    "result": "PASS",
+    "snapshot_equal_before_restart": true,
+    "writers_fenced": true,
+    "restored_databases": [
+      "orders",
+      "shipping"
+    ],
+    "initial_job_states": [
+      "done",
+      "pending",
+      "processing"
+    ],
+    "queued_order_fulfilled": true,
+    "external_ack_window_recovered": true,
+    "same_external_receipt": true,
+    "duplicate_shipments": 0,
+    "stock_preserved": true,
+    "rto_seconds": 14.686,
+    "rpo_orders": 0,
+    "backup_sha256": "e20d6c81c0e6617c5a0c3b679bbc54397f60d0a76138af34b87544fc6a60455a",
+    "final_snapshot": {
+      "orders": [
+        {
+          "id": "54174d48-6047-4da9-8daf-5803de768959",
+          "status": "fulfilled",
+          "total": 129900
+        },
+        {
+          "id": "a8add2c5-f634-4420-ba76-6d667ff5f847",
+          "status": "fulfilled",
+          "total": 249900
+        },
+        {
+          "id": "afe51b5e-d22e-4de6-ace8-2b52bebde172",
+          "status": "fulfilled",
+          "total": 249900
+        },
+        {
+          "id": "c006906d-907b-4e6e-aee9-369b73dbc75d",
+          "status": "fulfilled",
+          "total": 249900
+        },
+        {
+          "id": "d9e1e57d-9a67-445b-8197-e7ae1ce6229e",
+          "status": "fulfilled",
+          "total": 249900
+        },
+        {
+          "id": "ea24475f-fe23-4846-a58e-7d95d94c95f2",
+          "status": "fulfilled",
+          "total": 249900
+        }
+      ],
+      "stocks": [
+        {
+          "sku": "phone-a",
+          "stock": 19
+        },
+        {
+          "sku": "phone-b",
+          "stock": 15
+        },
+        {
+          "sku": "phone-c",
+          "stock": 5
+        }
+      ],
+      "jobs": [
+        {
+          "order_id": "54174d48-6047-4da9-8daf-5803de768959",
+          "state": "done",
+          "attempts": 1,
+          "shipment": "SHIP-914eb5e5-4a50-4419-bbbc-6011cb666d2c"
+        },
+        {
+          "order_id": "a8add2c5-f634-4420-ba76-6d667ff5f847",
+          "state": "done",
+          "attempts": 1,
+          "shipment": "SHIP-f3aee7be-60f4-4107-ba52-cc4b3cbf8c2b"
+        },
+        {
+          "order_id": "afe51b5e-d22e-4de6-ace8-2b52bebde172",
+          "state": "done",
+          "attempts": 2,
+          "shipment": "SHIP-77de36ed-2abc-4c70-b2aa-fb657a1c66a4"
+        },
+        {
+          "order_id": "c006906d-907b-4e6e-aee9-369b73dbc75d",
+          "state": "done",
+          "attempts": 1,
+          "shipment": "SHIP-35ac187c-2721-408f-a97c-90fbda29bebb"
+        },
+        {
+          "order_id": "d9e1e57d-9a67-445b-8197-e7ae1ce6229e",
+          "state": "done",
+          "attempts": 2,
+          "shipment": "SHIP-706aa0c4-7136-46d1-9e6c-3cb5b17bc305"
+        },
+        {
+          "order_id": "ea24475f-fe23-4846-a58e-7d95d94c95f2",
+          "state": "done",
+          "attempts": 1,
+          "shipment": "SHIP-6703392c-b890-4717-98af-ac0a4245c228"
+        }
+      ],
+      "shipments": [
+        {
+          "order_id": "54174d48-6047-4da9-8daf-5803de768959",
+          "id": "SHIP-914eb5e5-4a50-4419-bbbc-6011cb666d2c"
+        },
+        {
+          "order_id": "a8add2c5-f634-4420-ba76-6d667ff5f847",
+          "id": "SHIP-f3aee7be-60f4-4107-ba52-cc4b3cbf8c2b"
+        },
+        {
+          "order_id": "afe51b5e-d22e-4de6-ace8-2b52bebde172",
+          "id": "SHIP-77de36ed-2abc-4c70-b2aa-fb657a1c66a4"
+        },
+        {
+          "order_id": "c006906d-907b-4e6e-aee9-369b73dbc75d",
+          "id": "SHIP-35ac187c-2721-408f-a97c-90fbda29bebb"
+        },
+        {
+          "order_id": "d9e1e57d-9a67-445b-8197-e7ae1ce6229e",
+          "id": "SHIP-706aa0c4-7136-46d1-9e6c-3cb5b17bc305"
+        },
+        {
+          "order_id": "ea24475f-fe23-4846-a58e-7d95d94c95f2",
+          "id": "SHIP-6703392c-b890-4717-98af-ac0a4245c228"
+        }
+      ],
+      "shipping_fault": 0,
+      "integrity": "ok"
+    }
+  },
+  "controller_process_kill_regression": "PASS",
+  "ci_run": "https://github.com/wia09/DevOps/actions/runs/49122270988",
+  "personal_student_review": {
+    "status": "requested; no user response recorded yet",
+    "human_attestation_fabricated": false
+  },
+  "numeric_grade": "not an official grade",
+  "release_run": "https://github.com/wia09/DevOps/actions/runs/49123073754",
+  "published_release": "https://github.com/wia09/DevOps/releases/tag/v1.2.0",
+  "staging_image": "ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+  "staging_version": "v1.2.0",
+  "staging_automatic_recovery_seconds": 15.381
+}

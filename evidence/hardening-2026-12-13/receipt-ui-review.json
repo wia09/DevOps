@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "method": "CUA browser order placement and actual download",
+  "order_id": "035dfc55-541e-42b5-93b3-db910a02014b",
+  "shipment": "SHIP-6d04c79f-fcca-4488-9251-7cd14f882257",
+  "download_sha256": "9f81aef453c8cbcffa0d90b1b063130c4973e2199e514a2ca83bd25632c466cd",
+  "receipt_schema": 1,
+  "no_customer_or_access_token_in_export": true
+}

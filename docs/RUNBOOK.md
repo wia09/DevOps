@@ -59,9 +59,19 @@ docker compose --env-file deploy/dev.env exec -T api python -m maison.ops backup
 
 A fájl ekkor ugyanazon adat-volume-on van: ez a logikai mentési művelet demonstrációja, **nem külön tárolón lévő katasztrófavédelmi mentés**. Külső tárolásnál titkosított, hozzáférésvédett és retentionnel kezelt másolat szükséges. A verification script a snapshotot a gazdagépre továbbítja; nem támaszkodik tmpfs-en működő `docker cp` viselkedésre.
 
-Helyreállítási határ: a szállítói nyugtatár külön állapot. A bizonyított restore lezárt, kész feladatokat tartalmazó rendelési adatbázisra vonatkozik. Teljes gépvesztésnél a szállítói volume-ot is konzisztensen menteni kell, vagy valódi külső szállítónál egyeztetni a rendelési ID-kat. Aktív feladatokat tartalmazó kettős adatbázis-restore nem része a bizonyítéknak.
+Helyreállítási határ: a szállítói nyugtatár külön állapot. A bizonyított restore lezárt, kész feladatokat tartalmazó rendelési adatbázisra vonatkozik. Teljes gépvesztésnél a szállítói volume-ot is konzisztensen menteni kell, vagy valódi külső szállítónál egyeztetni a rendelési ID-kat. Ez a régebbi, egyadatbázisos próba nem igazol aktív feladatokat tartalmazó kettős restore-t; az új teljes rendszerpróbát a következő szakasz írja le.
 
-## Hibás kiadás visszaállítása
+## Teljes rendszer helyreállítása folyamatban lévő munkával
+
+A `py scripts/verify.py` `full_system_backup_restore` lépése már mindkét tartós adattárat ellenőrzi. Az eredeti API, worker és szállítószimulátor leáll, mielőtt a két SQLite online backup elkészül. Az eredeti adatírókat a visszaállított rendszer mellett nem indítjuk újra: ez megakadályozza, hogy két példány dolgozza fel ugyanazt a mentési állapotot.
+
+A próbában van egy `pending` rendelés és egy `processing` feladat, amelyhez a szállító már tartós nyugtát írt, de helyi ACK még nem történt. A `maison.recovery` csomagja az `orders.db`, `shipping.db` és `manifest.json` fájlokat tartalmazza, adatbázisonként SHA-256 ellenőrzőösszeggel. Titokfájlt nem tartalmaz. A nyers mentés kizárólag a Gitből kizárt `.runtime` alatt marad; bizonyítékként csak a metaadatok kerülnek a repositoryba.
+
+A restore **két új, üres volume-ra** történik. A program előbb a teljes csomag tartalmát, méretét, hash-eit és mindkét adatbázis integritását ellenőrzi, és nem ír felül meglévő DB-t. Az újraindítás előtti állapot pontosan egyezik a manifeszttel. Indulás után a lejárt lease átvehető; a régi nyugta változatlanul visszatér, a várakozó rendelés is teljesül, további készletcsökkentés és dupla szállítás nélkül. A `verification.json` rögzíti a kezdeti feladatállapotokat, az RTO-t, az RPO-t és a végső üzleti állapotot.
+
+Ez leállított adatírókkal készített, egygépes konzisztens mentés. Nem folyamatos rendelkezésreállású backup és nem két aktívan változó adatbázis egymástól független másolása. A `create --quiesced` kapcsoló az üzemeltető ilyen előfeltételét jelzi; önmagában nem állítja le a szolgáltatásokat. A teljes ellenőrző script végrehajtja és ellenőrzi a leállításokat.
+
+## Hibás kiadás visszaállítása – eljárás
 
 Elsőként állapítsd meg: alkalmazásimage-, konfiguráció- vagy adatprobléma történt-e. A korábbi image csak kompatibilis sémával biztonságos. GitOpsnál a rossz promotion commitot vond vissza Gitben, majd futtasd a reconcile-t. A manuális futó konténer átírása nem tartós javítás. A [delivery dokumentum](DELIVERY.md) részletezi a lépéseket.
 
