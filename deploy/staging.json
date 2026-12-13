@@ -1,4 +1,4 @@
 {
-  "image": "ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3",
-  "release": "v1.1.0"
+  "image": "ghcr.io/wia09/devops@sha256:9242c527f9e2c53eb134ab22c95d12cf5184a730172bc58d2b7e8b1fb7139db3",
+  "release": "v1.2.0"
 }
