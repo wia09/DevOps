@@ -103,6 +103,10 @@ class Handler(BaseHTTPRequestHandler):
             log("order_accepted", request_id=self.request_id, order_id=order["id"], created=created)
             return self.reply(201 if created else 200, order)
         parts = path.strip("/").split("/")
+        if len(parts) == 4 and parts[:2] == ["api", "orders"] and parts[3] == "receipt" and self.command == "GET":
+            self.route = "/api/orders/:id/receipt"
+            token = self.headers.get("Authorization", "").removeprefix("Bearer ")
+            return self.reply(200, db.receipt(parts[2], token))
         if len(parts) == 3 and parts[:2] == ["api", "orders"] and self.command == "GET":
             self.route = "/api/orders/:id"
             token = self.headers.get("Authorization", "").removeprefix("Bearer ")

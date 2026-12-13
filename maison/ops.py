@@ -134,13 +134,25 @@ def verify_crash_window():
     return {"result": "PASS", "order_id": order["id"], "attempts": order["attempts"], "same_remote_receipt": True}
 
 
+def system_recovery_window():
+    """Worker must be stopped. Return synthetic access tokens to the verifier only."""
+    from maison.worker import deliver
+    accepted, token = place()
+    job = db.claim(lease_seconds=1)
+    assert job and job["order_id"] == accepted["id"]
+    shipment = deliver(job)
+    queued, queued_token = place()
+    return {"accepted_without_ack": {"id": accepted["id"], "token": token, "shipment": shipment},
+            "queued": {"id": queued["id"], "token": queued_token}}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["smoke", "recovery", "fault-on", "fault-off", "backup", "restore", "snapshot", "retry", "crash-window", "verify-crash-window"])
+    parser.add_argument("command", choices=["smoke", "recovery", "fault-on", "fault-off", "backup", "restore", "snapshot", "retry", "crash-window", "verify-crash-window", "system-recovery-window"])
     parser.add_argument("argument", nargs="?")
     args = parser.parse_args()
-    if args.command in ("smoke", "recovery", "snapshot", "crash-window", "verify-crash-window"):
-        result = {"smoke": smoke, "recovery": recovery, "snapshot": snapshot, "crash-window": crash_window, "verify-crash-window": verify_crash_window}[args.command]()
+    if args.command in ("smoke", "recovery", "snapshot", "crash-window", "verify-crash-window", "system-recovery-window"):
+        result = {"smoke": smoke, "recovery": recovery, "snapshot": snapshot, "crash-window": crash_window, "verify-crash-window": verify_crash_window, "system-recovery-window": system_recovery_window}[args.command]()
     elif args.command.startswith("fault-"):
         result = fault(args.command == "fault-on")
     elif args.command == "retry":

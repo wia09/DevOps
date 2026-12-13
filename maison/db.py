@@ -152,6 +152,15 @@ def get_order(order_id, token, path=None):
         return {k: order[k] for k in ("id", "status", "total", "created", "updated")} | dict(job) | {"items": items}
 
 
+def receipt(order_id, token, path=None):
+    order = get_order(order_id, token, path)
+    if order["status"] != "fulfilled":
+        raise DomainError("Feladási bizonylat csak teljesült rendeléshez tölthető le.", 409)
+    return {"receipt_version": 1, "kind": "demo_shipping_confirmation", "order_id": order["id"],
+            "issued_at": order["updated"], "currency": "HUF", "total": order["total"],
+            "items": order["items"], "shipment": order["shipment"]}
+
+
 def retry(order_id, path=None):
     with transaction(path) as db:
         changed = db.execute("UPDATE jobs SET state='pending',attempts=0,available=?,error=NULL WHERE order_id=? AND state='dead'",

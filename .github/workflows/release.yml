@@ -36,6 +36,12 @@ jobs:
           docker compose down -v
       - name: Kiadási image biztonsági kapuja
         run: python3 scripts/security.py --image maison-release:tested
+      - name: Rögzített böngészőteszt-függőségek
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+      - name: Böngészőtesztek pontosan a kiadási image-en
+        run: python3 scripts/browser_check.py --image maison-release:tested
       - name: Bejelentkezés a projekt artifact registryjébe
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:

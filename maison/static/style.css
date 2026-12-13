@@ -2767,6 +2767,9 @@ main {
     font-size: 11px;
   }
 }
+.shipment .button {
+  margin-top: 12px;
+}
 .menu-close {
   display: none;
   position: absolute;

@@ -66,6 +66,22 @@ class DomainTests(unittest.TestCase):
         with db.connect(self.path) as conn:
             self.assertEqual(conn.execute("SELECT stock FROM products WHERE sku='phone-a'").fetchone()[0], 0)
 
+    def test_receipt_requires_fulfillment_and_original_access_token(self):
+        order, _ = self.create()
+        with self.assertRaises(db.DomainError) as pending:
+            db.receipt(order["id"], TOKEN, self.path)
+        self.assertEqual(pending.exception.status, 409)
+        job = db.claim(self.path)
+        db.finish(job, shipment="SHIP-receipt-test", path=self.path)
+        with self.assertRaises(db.DomainError) as unauthorized:
+            db.receipt(order["id"], "invalid", self.path)
+        self.assertEqual(unauthorized.exception.status, 404)
+        result = db.receipt(order["id"], TOKEN, self.path)
+        self.assertEqual(result["receipt_version"], 1)
+        self.assertEqual(result["shipment"], "SHIP-receipt-test")
+        self.assertEqual(result["total"], 129900)
+        self.assertEqual(sum(i["price"] * i["quantity"] for i in result["items"]), result["total"])
+
     def test_invalid_quantity_duplicate_and_token(self):
         for value in (True, 0, -1, 1.5, 11, "2"):
             with self.subTest(value=value), self.assertRaises(db.DomainError):

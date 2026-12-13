@@ -416,7 +416,7 @@ function renderDetail() {
     ],
   ];
   $("order-detail").innerHTML =
-    `<div class="detail-heading"><div><p class="eyebrow">RENDELÉS RÉSZLETEI</p><h2>#${shortId(entry.id)}</h2><p>${escapeHTML(entry.payload?.customer || "Korábban rögzített rendelés")} · ${date(d.created)}</p></div>${badge(d.status)}</div><p class="detail-label">A RENDELÉSED TARTALMA</p><ul class="order-items">${d.items.map((i) => `<li><span class="mini-device">${icon("phone")}</span><div><strong>${escapeHTML(productName(i.sku))}</strong><small>${i.quantity} db × ${money(i.price)}</small></div><strong>${money(i.quantity * i.price)}</strong></li>`).join("")}</ul><div class="order-sum"><span>Rendelés összege</span><strong>${money(d.total)}</strong></div><ol class="timeline">${timeline.map(([cls, ico, title, text]) => `<li class="${cls}"><span class="timeline-point" data-icon="${ico}"></span><div><strong>${title}</strong><p>${escapeHTML(text)}</p></div></li>`).join("")}</ol>${complete ? `<div class="shipment">Feladási bizonylat · szimulált kiszállítás<strong>${escapeHTML(d.shipment)}</strong></div>` : ""}<div class="detail-actions">${entry.key && entry.payload ? `<button class="button outline" data-replay="${escapeHTML(entry.id)}" ${sending || labBusy || pending ? "disabled" : ""}>${icon("copy")}Azonos kérés újraküldése</button><p>A korábbi kulccsal és tartalommal. Az API a meglévő rendelést adja vissza; új készletfoglalás nélkül.</p>` : "<p>A régi felületből megőrzött rendeléshez nincs újraküldési adat. A követése továbbra is működik.</p>"}</div><details class="technical"><summary>Technikai részletek</summary><p>Rendelésazonosító: ${escapeHTML(entry.id)}</p><p>Állapot: ${escapeHTML(d.status)} · Próbálkozások: ${d.attempts}</p><p>Utolsó állapotváltozás: ${date(d.updated)}</p><p>A lépések a pillanatnyi adatbázis-állapotot mutatják; ez nem külön eseménynapló.</p></details>`;
+    `<div class="detail-heading"><div><p class="eyebrow">RENDELÉS RÉSZLETEI</p><h2>#${shortId(entry.id)}</h2><p>${escapeHTML(entry.payload?.customer || "Korábban rögzített rendelés")} · ${date(d.created)}</p></div>${badge(d.status)}</div><p class="detail-label">A RENDELÉSED TARTALMA</p><ul class="order-items">${d.items.map((i) => `<li><span class="mini-device">${icon("phone")}</span><div><strong>${escapeHTML(productName(i.sku))}</strong><small>${i.quantity} db × ${money(i.price)}</small></div><strong>${money(i.quantity * i.price)}</strong></li>`).join("")}</ul><div class="order-sum"><span>Rendelés összege</span><strong>${money(d.total)}</strong></div><ol class="timeline">${timeline.map(([cls, ico, title, text]) => `<li class="${cls}"><span class="timeline-point" data-icon="${ico}"></span><div><strong>${title}</strong><p>${escapeHTML(text)}</p></div></li>`).join("")}</ol>${complete ? `<div class="shipment">Feladási bizonylat · szimulált kiszállítás<strong>${escapeHTML(d.shipment)}</strong><button class="button secondary" data-receipt="${escapeHTML(entry.id)}">${icon("arrow-up-right")}Demó bizonylat letöltése</button></div>` : ""}<div class="detail-actions">${entry.key && entry.payload ? `<button class="button outline" data-replay="${escapeHTML(entry.id)}" ${sending || labBusy || pending ? "disabled" : ""}>${icon("copy")}Azonos kérés újraküldése</button><p>A korábbi kulccsal és tartalommal. Az API a meglévő rendelést adja vissza; új készletfoglalás nélkül.</p>` : "<p>A régi felületből megőrzött rendeléshez nincs újraküldési adat. A követése továbbra is működik.</p>"}</div><details class="technical"><summary>Technikai részletek</summary><p>Rendelésazonosító: ${escapeHTML(entry.id)}</p><p>Állapot: ${escapeHTML(d.status)} · Próbálkozások: ${d.attempts}</p><p>Utolsó állapotváltozás: ${date(d.updated)}</p><p>A lépések a pillanatnyi adatbázis-állapotot mutatják; ez nem külön eseménynapló.</p></details>`;
   hydrate($("order-detail"));
 }
 async function refreshOrders() {
@@ -781,6 +781,31 @@ async function runLab(type) {
     await Promise.allSettled([catalog(), refreshOrders(), systemStatus()]);
   }
 }
+async function downloadReceipt(id) {
+  const entry = orders.find((o) => o.id === id);
+  if (!entry) return;
+  try {
+    const { data } = await request(
+      "/api/orders/" + encodeURIComponent(id) + "/receipt",
+      { headers: { Authorization: "Bearer " + entry.token } },
+    );
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(data, null, 2) + "\n"], {
+        type: "application/json",
+      }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "maison-bizonylat-" + id + ".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("A demó feladási bizonylat letöltése elindult.");
+  } catch (error) {
+    toast(error.message || "A bizonylat most nem tölthető le.", true);
+  }
+}
 async function replayOrder(id) {
   if (sending || labBusy || pending) return;
   const entry = orders.find((o) => o.id === id);
@@ -858,6 +883,7 @@ document.addEventListener("click", (event) => {
     renderOrders(true);
   }
   if (target.dataset.replay) replayOrder(target.dataset.replay);
+  if (target.dataset.receipt) downloadReceipt(target.dataset.receipt);
   if (target.dataset.labAction === "correct") runLab("correct");
 });
 window.addEventListener("hashchange", navigate);

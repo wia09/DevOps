@@ -6,18 +6,55 @@ import os
 import re
 import subprocess
 import tarfile
+import tempfile
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def command(args, *, binary=False, env=None):
-    result = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=not binary)
+def command(args, *, binary=False, env=None, timeout=300):
+    try:
+        result = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=not binary, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError(f"A parancs túllépte a {timeout} másodperces időkorlátot: {args[0]}") from error
     if result.returncode:
         raise RuntimeError(f"Sikertelen parancs: {' '.join(args)}\n{result.stderr}")
     return result.stdout if binary else result.stdout.strip()
+
+
+@contextmanager
+def environment_lock(runtime, name):
+    """Kernel lock: process death releases ownership; never unlink the lock file."""
+    runtime = Path(runtime)
+    runtime.mkdir(parents=True, exist_ok=True)
+    path = runtime / (name + ".lock")
+    if path.is_dir():
+        raise RuntimeError("Régi könyvtárzár található. Állítsd le a régi vezérlőt; ellenőrzés után távolítsd el az üres könyvtárat.")
+    with path.open("a+b") as handle:
+        if handle.seek(0, 2) == 0:
+            handle.write(b"\0")
+            handle.flush()
+        handle.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise RuntimeError("A környezethez már fut vezérlő; ne indíts másodikat.") from error
+        try:
+            yield
+        finally:
+            handle.seek(0)
+            if os.name == "nt":
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
 def reconcile(environment, ref, fetch=False):
@@ -35,18 +72,21 @@ def reconcile(environment, ref, fetch=False):
         raise RuntimeError("Gitből építés, projekt GHCR digest vagy helyi image SHA-256 azonosító szükséges.")
     runtime = ROOT / ".runtime" / "gitops"
     runtime.mkdir(parents=True, exist_ok=True)
-    lock = runtime / (environment + ".lock")
-    try:
-        lock.mkdir()
-    except FileExistsError:
-        raise RuntimeError("A környezethez már fut vezérlő; ne indíts másodikat.") from None
-    try:
-        snapshot = runtime / commit
-        if not snapshot.exists():
-            archive = command(["git", "archive", "--format=tar", commit], binary=True)
-            snapshot.mkdir()
-            with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-                tar.extractall(snapshot, filter="data")
+    with environment_lock(runtime, environment):
+        snapshots = runtime / "snapshots-v2"
+        snapshots.mkdir(exist_ok=True)
+        snapshot = snapshots / commit
+        with environment_lock(runtime, "snapshot-" + commit):
+            if not snapshot.exists():
+                archive = command(["git", "archive", "--format=tar", commit], binary=True)
+                # Only a complete checkout gets the final name. A crash during
+                # extraction leaves an unused temporary directory, never a cache hit.
+                with tempfile.TemporaryDirectory(prefix="." + commit + "-", dir=snapshots) as temp:
+                    checkout = Path(temp) / "checkout"
+                    checkout.mkdir()
+                    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+                        tar.extractall(checkout, filter="data")
+                    checkout.rename(snapshot)
         env = os.environ | {"COMPOSE_PROJECT_NAME": "maison-" + environment, "ENVIRONMENT": environment,
                             "SECRET_ROOT": str(ROOT / ".secrets"), "APP_PORT": "8082" if environment == "staging" else "8080"}
         if build:
@@ -73,8 +113,6 @@ def reconcile(environment, ref, fetch=False):
         (runtime / (environment + "-last-success.json")).write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(json.dumps(result), flush=True)
         return result
-    finally:
-        lock.rmdir()
 
 
 def main():

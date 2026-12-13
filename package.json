@@ -1,0 +1,12 @@
+{
+  "name": "maison-orders-verification",
+  "private": true,
+  "version": "1.2.0",
+  "description": "CI-only browser verification; no Node dependency in the application image",
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  },
+  "scripts": {
+    "test:browser": "playwright test"
+  }
+}
