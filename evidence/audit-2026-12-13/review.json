@@ -1,0 +1,50 @@
+{
+  "reviewed_utc": "2026-12-13T14:17:50.470042+00:00",
+  "assignment_date": "2026-12-13",
+  "audited_commit": "0bfab00a000c27e6afbc69846da4ddc788e8f7c9",
+  "clone_source": "https://github.com/wia09/DevOps.git",
+  "clone_is_fresh": true,
+  "fresh_compose_projects": true,
+  "verification_result": "PASS",
+  "checks": [
+    "unit_tests",
+    "clean_start",
+    "user_flow",
+    "outage_recovery",
+    "external_commit_before_worker_ack",
+    "container_recreation_persistence",
+    "backup_restore",
+    "version_upgrade_rollback",
+    "http_sample",
+    "metrics"
+  ],
+  "unit_tests": 12,
+  "security_result": "PASS",
+  "same_tested_and_scanned_image": true,
+  "blocking_high_critical_findings": 0,
+  "all_tracked_secret_findings": 0,
+  "missing_local_documentation_links": [],
+  "ci_run": {
+    "url": "https://github.com/wia09/DevOps/actions/runs/48649533780",
+    "conclusion": "success"
+  },
+  "release_run": {
+    "url": "https://github.com/wia09/DevOps/actions/runs/48650284858",
+    "conclusion": "success"
+  },
+  "code_changes_after_verified_commit": false,
+  "documentation_fix": "docs/DELIVERY.md aligned with v1.1.0; new-version example avoids reuse of an existing tag",
+  "critical_minimums": {
+    "clean_reproduction": "PASS",
+    "secret_checks": "PASS",
+    "automated_user_flow": "PASS"
+  },
+  "technical_submission_readiness": "PASS",
+  "limitations": [
+    "Human personal understanding and final submission are not attestable by this audit.",
+    "No numeric grade is awarded by the audit.",
+    "Existing monitoring, UI and GitOps evidence was inspected; those live experiments were not repeated today.",
+    "Fresh scan covers the newly verified application image; it is not an audit of every optional monitoring image or the host.",
+    "Known-secret pattern scans do not prove every possible credential format is detectable."
+  ]
+}

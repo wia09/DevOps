@@ -1,6 +1,8 @@
 # Technikai bizonyítékok
 
-Az `evidence/local` fájljai 2026. december 10-i, tényleges helyi futások eredményei. Új futás friss adatokat adhat. Nem kézzel kitöltött tesztvázak.
+A legfrissebb, **2026. december 13-i beadás előtti audit** az [audit-2026-12-13](audit-2026-12-13/review.json) könyvtárban található. Új GitHub-klón és új adat-volume-ok mellett 12 egységteszt, a teljes üzleti/helyreállítási tesztsor, azonos image-re futó friss biztonsági kapu és SBOM, a verziózott fájlok teljes titokvizsgálata, valamint Git-előzmény-ellenőrzés készült. A szöveges megfeleltetés: [beadhatósági jegyzőkönyv](../docs/READINESS.md). Az alkalmazás forrása nem változott; a részletes kiadási dokumentáció régi verzióhivatkozásait javítottuk.
+
+Az `evidence/local` fájljai a korábbi, 2026. december 10-i tényleges helyi futások eredményei. Új futás friss adatokat adhat. Nem kézzel kitöltött tesztvázak.
 
 A kibővített, ötnézetes felülethez új [teljes helyi ellenőrzés](local/ui-verification/verification.json), [böngészős bejárás](local/ui-review.json), képernyőképek és [távoli CI](remote/v1.1.0/ci-run.json) tartozik. A [kiszolgált fájlok hash-ellenőrzése](local/ui-build.json) igazolja, hogy a localhoston megjelenő HTML, CSS és JavaScript megegyezik a sikeres távoli CI-ben ellenőrzött forrással. A régebbi futások történeti bizonyítékként megmaradnak.
 

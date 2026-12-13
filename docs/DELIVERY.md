@@ -2,17 +2,17 @@
 
 ## Végrehajtott kiadás
 
-A `v1.0.0` forráscommitja `27213675a7bba38581123865f75b713e464d4436`. Az [első CI](https://github.com/wia09/DevOps/actions/runs/48640302793) és a [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/48641058477) sikeres. A workflow a `55aff7cbb75c82f568888ebd96bc41c71dfbc846` botcommittal frissítette a staging kívánt állapotát.
+Az aktuális `v1.1.0` forráscommitja `934c631ec6481c25f70d7a32909c274d523fcd01`. A [CI](https://github.com/wia09/DevOps/actions/runs/48649533780) és a [kiadási workflow](https://github.com/wia09/DevOps/actions/runs/48650284858) sikeres. A workflow az `a06a8a2f80e765123781e39560974f08b6375d36` botcommittal frissítette a staging kívánt állapotát. A korábbi `v1.0.0` történeti kiadásként megmarad.
 
 Publikált, anonim letöltéssel ellenőrzött artifact:
 
 ```text
-ghcr.io/wia09/devops@sha256:c33ec3cd8cd18297d1029be8fcf1740bdc893f51ccd57a5305067493e7221ab7
+ghcr.io/wia09/devops@sha256:533575763a3571fe71fbed9965edfa1d850dfe88cdb6ff91d684ca93d2744af3
 ```
 
-A staging ezt az image-et futtatja. A verzió visszaolvasható a `http://localhost:8082/readyz` végponton, és a rendelési smoke teszt is sikeres. A release-image konfigurációs digestjét a registry manifestjéből is összevetjük a scanner döntésében szereplő image-ID-val; így a publikált és vizsgált artifact azonossága ellenőrizhető.
+A `deploy/staging.json` ezt az image-et írja elő; a december 10-i telepítési és rendelési próba ennek futását igazolta. Indított staging mellett a verzió visszaolvasható a `http://localhost:8082/readyz` végponton. A release-image konfigurációs digestjét a registry manifestjéből is összevetjük a scanner döntésében szereplő image-ID-val; így a publikált és vizsgált artifact azonossága ellenőrizhető. A korábbi sikeres próba nem jelenti azt, hogy a helyi konténerek folyamatosan futnak.
 
-A [GitHub Release](https://github.com/wia09/DevOps/releases/tag/v1.0.0) a forrásverzióhoz ad tartós kiadási hivatkozást. A letöltött CI/release artifactokat az `evidence/remote` is megőrzi, azok SHA-256 értékét letöltéskor ellenőriztük.
+A [GitHub Release](https://github.com/wia09/DevOps/releases/tag/v1.1.0) a forrásverzióhoz ad tartós kiadási hivatkozást. A letöltött CI/release artifactokat az `evidence/remote/v1.1.0` is megőrzi, azok SHA-256 értékét letöltéskor ellenőriztük.
 
 ## Artifact útja
 
@@ -37,9 +37,10 @@ Gitből építéskor a második futás az azonos commithoz már elkészült imag
 Előfeltétel: a kód `main` ágon fent van, a GitHub Actions engedélyezett, a workflow kap `packages: write` és a promotionhoz `contents: write` jogosultságot. A repositoryhoz tartozó GHCR package legyen a helyi környezetből olvasható; privát package esetén a felhasználó saját `docker login ghcr.io` bejelentkezése kell. Titkot nem szabad fájlba commitolni.
 
 ```powershell
-# Csak sikeres ellenőrzés után, már feltöltött main commiton:
-git tag v1.0.0
-git push origin v1.0.0
+# Példa egy KÉSŐBBI kiadásra, sikeres ellenőrzés és main push után.
+# A v1.1.0 már létezik; azt nem szabad újra létrehozni vagy mozgatni.
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 A tag workflow ellenőrzi, hogy a commit a `main` része, majd a kapuk után publikál. A staging manifestet GitHub-tokenes botcommit frissíti. A `[skip ci]` azért alkalmazható erre az egy manifestmódosításra, mert a publikált artifactot már ugyanebben a release jobban ellenőriztük. Védett `main` ág esetén a botpush elutasítható; ilyenkor a kívánt állapotot review-zott PR-en kell frissíteni. A helyi alapműködés ezt nem igényli.
@@ -61,7 +62,7 @@ GitOps mellett egy környezetnek egy tulajdonosa van. Ne futtass ugyanarra a sta
 
 A folyamatot a lokális evidence külön rögzíti. A GitOps-pull nem jelent internetes hozzáférést a helyi Docker daemonhoz.
 
-A publikált kiadáson a `--watch --fetch --interval 5` móddal is végrehajtottuk a próbát: a manuálisan leállított staging API-t a következő egyeztetés automatikusan visszahozta, 15,367 másodperces ellenőrzött helyreállítási idővel. A megőrzött [registry/GitOps bizonyíték](../evidence/remote/gitops-registry.json) tartalmazza a két egyeztetést, a konténer eltérő indulási időpontjait, a sikeres readiness eredményt és az adatbázis integritását. A teszt végén a watch folyamatot leállítottuk; tartós követéshez a dokumentált parancsot futtatni kell.
+A `v1.1.0` kiadáson a `--watch --fetch --interval 5` móddal is végrehajtottuk a próbát: a manuálisan leállított staging API-t a következő egyeztetés automatikusan visszahozta, 15,863 másodperces ellenőrzött helyreállítási idővel. A megőrzött [registry/GitOps bizonyíték](../evidence/remote/v1.1.0/gitops-registry.json) tartalmazza a két egyeztetést, a konténer eltérő indulási időpontjait, a sikeres readiness eredményt és az adatbázis integritását. A teszt végén a watch folyamatot leállítottuk; tartós követéshez a dokumentált parancsot futtatni kell.
 
 ## Verzióváltás és rollback
 

@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-12-13T14:16:13.845740+00:00",
+  "source_commit": "0bfab00a000c27e6afbc69846da4ddc788e8f7c9",
+  "text_blobs_scanned": 178,
+  "known_credential_format_findings": [],
+  "tracked_secret_or_database_paths": [],
+  "result": "PASS",
+  "scope": "All reachable Git history; heuristic token/private-key formats, supplemented by Trivy source scan. Not a proof that every possible secret format is detectable."
+}

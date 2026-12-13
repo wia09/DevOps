@@ -2,6 +2,8 @@
 
 [![GitHub CI](https://github.com/wia09/DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/wia09/DevOps/actions/workflows/ci.yml)
 
+**Beadhatósági ellenőrzés – 2026. december 13.:** friss GitHub-klónból a teljes tesztsor és az ugyanarra a tesztelt image-re futó biztonsági kapu is sikeres. A három kötelező minimum és mind a tíz értékelési terület részletes megfeleltetése a [beadhatósági jegyzőkönyvben](docs/READINESS.md), a friss gépi eredmények az [audit könyvtárban](evidence/audit-2026-12-13/review.json) találhatók.
+
 Repository: [wia09/DevOps](https://github.com/wia09/DevOps). A kibővített rendelési központ távoli Linux CI-je [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/48649533780), 12 egységteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote/v1.1.0](evidence/remote/v1.1.0/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
 
 A [v1.1.0 kiadás](https://github.com/wia09/DevOps/releases/tag/v1.1.0) publikálása és automatikus staging promotionje is sikeres. A [registry/GitOps bizonyíték](evidence/remote/v1.1.0/gitops-registry.json) igazolja, hogy a staging a vizsgált, publikált image-et futtatja, és a watch mód a manuálisan leállított API-t is visszahozta. A kiadásnál az SBOM, security-döntés, felületi és működési ellenőrzési eredmények külön is letölthetők.

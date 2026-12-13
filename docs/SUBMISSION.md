@@ -2,6 +2,8 @@
 
 A beadás tárgya a Git repository, benne forrás, telepítési konfiguráció, dokumentáció és ellenőrizhető technikai bizonyíték. A megadott határidő: **2026. december 13. 23:59, Europe/Budapest**. A kiírás alapján nincs bemutató, ezért az értékelőnek a README-ből kell tudnia elindulni.
 
+A december 13-i [beadhatósági ellenőrzés](READINESS.md) friss klónból megismételte a teljes tesztsort és a biztonsági kaput. Az eredmény műszakilag beadható; az alábbi személyes átolvasás és a formális beadás továbbra is a hallgató feladata.
+
 ## A repositoryban megtalálható
 
 - Önálló API/felület, tartós rendelési és szállítói állapot, érdemi háttérfeldolgozás.

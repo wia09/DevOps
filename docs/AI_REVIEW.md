@@ -48,6 +48,7 @@ A bemutatófelület bővítésekor külön szakmai ellenőrzés történt:
 | 2026-12-10 | Valódi registry/GitOps útvonal ellenőrzése | Anonim pull, scanner-config digest egyezés, staging rendelés, automatikus watch driftjavítás |
 | 2026-12-10 | A felhasználó részletesebb, bemutatható alkalmazást kért | Öt nézet, kosár, követés, műhelyfolyamatok, böngészős bejárás, javított rollback-teszt |
 | 2026-12-10 | A kibővített felület ellenőrzése és kiadása | Új teljes helyi és távoli ellenőrzés, v1.1.0, azonosított artifact, staging rendelés és GitOps-helyreállítás |
+| 2026-12-13 | Beadhatóság ellenőrzése a kiírás minden területére | Friss GitHub-klón, sikeres teljes tesztsor, friss security-kapu/SBOM, titok- és Git-előzmény-ellenőrzés; régi kiadási dokumentációhivatkozások javítása, alkalmazáskód módosítása nélkül |
 
 Jól használható feladatmegfogalmazás: „Ellenőrizd, hogy a többtételes rendelés második tételének hibája az első készletcsökkentését is visszagörgeti.” Ez cáfolható és konkrét tesztet eredményez. Túl általános megfogalmazás: „legyen biztonságos és működjön minden” – ebből nem derül ki a fenyegetés, a rendszerhatár vagy az elfogadási feltétel. Ezek szakmai példák, nem kitalált, szó szerinti beszélgetésidézetek.
 
