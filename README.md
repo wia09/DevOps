@@ -2,7 +2,7 @@
 
 [![GitHub CI](https://github.com/wia09/DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/wia09/DevOps/actions/workflows/ci.yml)
 
-**Továbbfejlesztett v1.2.0 – 2026. december 13.:** 20 egységteszt, 4 CI-böngészőteszt, valódi kódverzió-rollback, kétadatbázisos helyreállítás függő munkával, és összeomlást túlélő GitOps-zárolás. A három kötelező minimum és mind a tíz értékelési terület megfeleltetése a [beadhatósági jegyzőkönyvben](docs/READINESS.md), az új gépi összefoglaló a [továbbfejlesztési bizonyítékoknál](evidence/hardening-2026-12-13/review.json) található. Az AI-dokumentáció a technikai kontrollokat és a személyes hallgatói visszajelzést külön kezeli.
+**Továbbfejlesztett v1.2.0 – 2026. december 13.:** 20 egységteszt, 4 CI-böngészőteszt, valódi kódverzió-rollback, kétadatbázisos helyreállítás függő munkával, és összeomlást túlélő GitOps-zárolás. A három kötelező minimum és mind a tíz értékelési terület megfeleltetése a [beadhatósági jegyzőkönyvben](docs/READINESS.md), az új gépi összefoglaló a [továbbfejlesztési bizonyítékoknál](evidence/hardening-2026-12-13/review.json) található. A lezárt [AI-szakmai felülvizsgálat](docs/AI_REVIEW.md) konkrét döntéseket, bizonyítékokat és az ellenőrző szerzőségét rögzíti.
 
 Repository: [wia09/DevOps](https://github.com/wia09/DevOps). A kibővített rendelési központ távoli Linux CI-je [sikeresen lefutott](https://github.com/wia09/DevOps/actions/runs/49122270988), 20 egységteszttel, 4 Chromium-böngészőteszttel, teljes integrációs és helyreállítási ellenőrzéssel, security-kapuval és SBOM-mal. A letöltött eredménycsomag és a hash ellenőrzése az [evidence/remote/v1.2.0](evidence/remote/v1.2.0/ci-run.json) alatt is megmarad a GitHub-artifact lejárata után.
 

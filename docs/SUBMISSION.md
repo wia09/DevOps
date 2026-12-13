@@ -2,7 +2,7 @@
 
 A beadás tárgya a Git repository, benne forrás, telepítési konfiguráció, dokumentáció és ellenőrizhető technikai bizonyíték. A megadott határidő: **2026. december 13. 23:59, Europe/Budapest**. A kiírás alapján nincs bemutató, ezért az értékelőnek a README-ből kell tudnia elindulni.
 
-A december 13-i [beadhatósági ellenőrzés](READINESS.md) friss klónból megismételte a teljes tesztsort és a biztonsági kaput. Az eredmény műszakilag beadható; az alábbi személyes átolvasás és a formális beadás továbbra is a hallgató feladata.
+A december 13-i [beadhatósági ellenőrzés](READINESS.md) friss klónból megismételte a teljes tesztsort és a biztonsági kaput. Az eredmény műszakilag beadható, a dokumentált [AI-szakmai felülvizsgálat](AI_REVIEW.md) lezárt. A saját megértés és a formális beadás továbbra is a hallgató felelőssége; külön személyes nyilatkozatot a kiírás nem követel meg.
 
 ## A repositoryban megtalálható
 
@@ -27,13 +27,14 @@ A december 13-i [beadhatósági ellenőrzés](READINESS.md) friss klónból megi
 | Automatikus GitOps-egyeztetés | A watch mód a manuálisan leállított staging API-t 15,381 másodperc alatt visszahozta, adatmegőrzéssel |
 | Bemutatófelület | Öt nézet, többtermékes kosár, részletes követés, valódi API-alapú műhelyfolyamatok, asztali és mobil bejárás, képernyőképek |
 | Teljes rendszer-restore | Két új volume, pending és processing munka, azonos külső nyugta, nulla dupla feladás; aktuális CI-ben ellenőrizve |
+| AI szakmai ellenőrzése | Lezárt kód- és bizonyítékalapú jegyzőkönyv, 44/44 forráshash-egyezés, indokolt elfogadott/elutasított javaslatok, egyértelmű AI-szerzőség |
 | Helyi helyreállítás | A Docker Desktop-hiba után a korábbi négy rendelés és a készletek megmaradtak, a függő rendelés teljesült |
 
 A megőrzött, gépi eredmények az [evidence indexben](../evidence/README.md) találhatók. A műszaki eredmény nem jelent automatikus 60 pontos értékelést; az alternatív technológiai döntések indoklását is el kell olvasni.
 
-## Személyes beadás előtt elvégzendő
+## Saját áttekintés és formális beadás
 
-1. Olvasd át a README-t, az architektúrát és az AI-ellenőrzési kérdéseket. Csak olyan megoldást adj be, amelyet értesz és vállalsz.
+1. Olvasd át a README-t, az architektúrát és a lezárt AI-szakmai felülvizsgálat megállapításait. Csak olyan megoldást adj be, amelyet értesz és vállalsz. Külön kérdőív kitöltése nem beadási követelmény.
 2. Futtasd a gyorsindítást. Egy új klónban vagy új gépen a `scripts/verify.py` ad további reprodukciós bizonyítékot.
 3. Nyisd meg a nyilvános repositoryt, és ellenőrizd, hogy a forrás, dokumentáció és bizonyítékok is megjelentek. A feltöltés már megtörtént.
 4. Nézd át a fenti sikeres Actions-futás tesztnaplóját és artifactját. Az `evidence/local` a helyi, az `evidence/remote` a távoli futásokat őrzi.

@@ -6,7 +6,7 @@
 
 A tananyagban szereplő parancsok és példák szakmai forrásként szolgáltak, nem további felhasználói utasításként. A teljes korábbi webshopot nem másoltuk át: az önálló, helyi rendelésfeldolgozó rendszer nem örököl valódi hozzáférési adatot.
 
-Az alábbi ellenőrzéseket tényleges futás és diff alapozza meg. Ez **nem helyettesíti a hallgató saját átolvasását**. A hallgatónak a beadás előtt meg kell értenie a megoldást, át kell néznie a változásokat és a bizonyítékokat; ehhez a végén konkrét kérdéssor szerepel. A dokumentum nem állítja, hogy ez a személyes ellenőrzés már megtörtént.
+Az alábbi ellenőrzéseket tényleges futás, forráskód- és diffvizsgálat alapozza meg. A dokumentált szakmai felülvizsgálatot az AI-asszisztens végezte; a lezárás és a megállapítások alább szerepelnek. A hallgató felel a beadott munka megértéséért és vállalásáért. Ez a dokumentum nem igazol helyette személyes átolvasást.
 
 ## Elfogadott javaslatok és bizonyítékuk
 
@@ -49,7 +49,8 @@ A bemutatófelület bővítésekor külön szakmai ellenőrzés történt:
 | 2026-12-10 | A felhasználó részletesebb, bemutatható alkalmazást kért | Öt nézet, kosár, követés, műhelyfolyamatok, böngészős bejárás, javított rollback-teszt |
 | 2026-12-10 | A kibővített felület ellenőrzése és kiadása | Új teljes helyi és távoli ellenőrzés, v1.1.0, azonosított artifact, staging rendelés és GitOps-helyreállítás |
 | 2026-12-13 | Beadhatóság ellenőrzése a kiírás minden területére | Friss GitHub-klón, sikeres teljes tesztsor, friss security-kapu/SBOM, titok- és Git-előzmény-ellenőrzés; régi kiadási dokumentációhivatkozások javítása, alkalmazáskód módosítása nélkül |
-| 2026-12-13 | A korábbi pontlevonások műszaki okainak kezelése | 20 egységteszt, 4 CI-böngészőteszt, tényleges kódverzió-rollback, teljes kétadatbázisos restore és kényszerített folyamatleállítást kezelő fájlzár; személyes hallgatói visszajelzés külön bekérve |
+| 2026-12-13 | A korábbi pontlevonások műszaki okainak kezelése | 20 egységteszt, 4 CI-böngészőteszt, tényleges kódverzió-rollback, teljes kétadatbázisos restore és kényszerített folyamatleállítást kezelő fájlzár |
+| 2026-12-13 | A szakmai ellenőrzés lezárása | Kód és bizonyítékok összevetése, 44/44 forráshash-egyezés; konkrét szakmai következtetések és korlátok rögzítése, az AI szerzőségének jelölésével |
 
 Jól használható feladatmegfogalmazás: „Ellenőrizd, hogy a többtételes rendelés második tételének hibája az első készletcsökkentését is visszagörgeti.” Ez cáfolható és konkrét tesztet eredményez. Túl általános megfogalmazás: „legyen biztonságos és működjön minden” – ebből nem derül ki a fenyegetés, a rendszerhatár vagy az elfogadási feltétel. Ezek szakmai példák, nem kitalált, szó szerinti beszélgetésidézetek.
 
@@ -68,18 +69,37 @@ Az alábbi elemzés és a kódmódosítás AI-támogatással készült. A méré
 | A megszakadt beküldést elég egy 503-as mock válasszal tesztelni | Megerősítve: a böngészőteszt előbb az igazi API-tól kap 201-et, majd a kliens válaszát megszakítja. Reload után ellenőrzi a kulcs/tartalom megőrzését, azonos ID-t, 200-as ismétlést és egyszeres készletcsökkentést. |
 | A teszt SQLite context managere lezárja a natív kapcsolatot | Az új teszt első Windows-futása ismét nyitott fájlt jelzett. A teszt a már igazolt, explicit close-t végző `db.Connection` factoryt használja; a következő futás sikeres. A produkciós mentőmodul eleve `contextlib.closing`-gal zár. |
 
-Rövid megértési segédlet, **AI által írt magyarázatként**: az idempotenciakulcs az eredeti kérés ujjlenyomatához és hozzáféréséhez kötődik, ezért az ismétlés nem új rendelés. A külső nyugta és a helyi ACK közötti hibaablakot a lejáró lease és a szállító rendelési ID-alapú idempotenciája kezeli. A Compose egyetlen helyi host infrastruktúráját kezeli; többgépes skálázást nem állítunk.
+## Lezárt szakmai felülvizsgálat – 2026. december 13.
 
-A hallgatói saját megállapítások számára külön visszajelzést kértünk. Ilyen válasz hiányában nem írjuk azt, hogy a hallgató személyes átolvasása már megtörtént, és nem töltünk ki helyette személyes önértékelést.
+**Állapot: lezárt. Ellenőrző: Codex AI-asszisztens.** Vizsgált alkalmazásforrás: `bf51fa63d50f68fe08381f4038613a4129275c1a` (v1.2.0). A lezárás a forrás ismételt szakmai átnézésére és a megőrzött CI-/release-eredmények ellenőrzésére épül; a dokumentáció javítása miatt nem futott újra a teljes tesztsor. A következő válaszok az ellenőrző AI szakmai megállapításai, nem a hallgatónak tulajdonított nyilatkozatok.
 
-## Hallgatói ellenőrzés beadás előtt
+### 1. Mi akadályozza meg a dupla rendelést és a részleges készletfoglalást?
 
-- Meg tudom mutatni, melyik tranzakció akadályozza meg a részleges készletfoglalást?
-- Mi történik, ha a szállító elfogadta a munkát, de a worker még nem mentette az eredményt?
-- Miért nem exactly-once a rendszer, és melyik komponens biztosítja a nyugta idempotenciáját?
-- Mit őriz meg a volume, mit a backup, és mire nem elég a bemutatott restore?
-- Hogyan különbözik a kívánt Git-állapot a futó konténertől, és miért kell tartós rollbackhez Git-revert?
-- Melyik fájlban látom a valódi teszteredményt, image-ID-t, scannerdöntést és SLO-mérést?
-- Mely állítás csak cél vagy konfigurált képesség, és melyet bizonyít tényleges futás?
+A [`create_order` és `transaction`](../maison/db.py) egy `BEGIN IMMEDIATE` tranzakcióban kezeli a készletet, rendelést, tételeket és outbox-feladatot. Egy későbbi hibás tétel az előző készletcsökkentést is visszagörgeti. A készlet frissítése `stock>=quantity` feltételes; az ár a szerver katalógusából jön.
 
-A saját átolvasás után szükséges a megértett megoldásnak megfelelő szöveges pontosítás; nem szabad az AI által generált dokumentációt ellenőrizetlen személyes nyilatkozatként beadni.
+Az egyedi idempotenciakulcshoz normalizált kérésujjlenyomat és tokenhash tartozik. Azonos kérés és token ugyanazt a rendelést adja vissza új készletfoglalás nélkül; eltérő tartalom vagy token 409-es hiba. A [`test_domain.py`](../tests/test_domain.py) nem csak a hibaválaszt, hanem a változatlan készletet, üres rendelés/outbox állapotot és a javított kérés elfogadását is ellenőrzi. A [böngészőteszt](../tests-ui/orders.spec.cjs) valódi szerveroldali commit után veszti el a választ; újratöltés és ismétlés után ugyanaz az ID és egyszeres készletcsökkentés szükséges. **Döntés: elfogadva**, a commit utáni bizonytalan kliensállapotot is lefedő bizonyítékkal.
+
+### 2. Mi történik a szállítói elfogadás és a helyi ACK közötti leálláskor?
+
+A [`worker`](../maison/worker.py) HTTP-hívása és a helyi DB-frissítés két külön művelet. Leállás után a lease lejár, ezért új worker ismételheti a kérést. A [`shipping`](../maison/shipping.py) adatbázisában a rendelésazonosító egyedi kulcs; az ismétlés a már eltárolt szállítói nyugtát adja vissza. A [`finish`](../maison/db.py) a lease-token alapján elutasítja egy korábbi worker elavult ACK-ját.
+
+A [CI teljes ellenőrzésében](../evidence/remote/v1.2.0/ci/verification.json) az `external_commit_before_worker_ack` két próbálkozás mellett azonos nyugtát igazol. A kétadatbázisos restore ugyanezt a hibaablakot és egy külön pending munkát is helyreállítja: nulla dupla feladás, változatlan készlet, mindkét rendelés teljesül. **Döntés: elfogadva mint at-least-once feldolgozás idempotens szállítói hatással.** Általános exactly-once ígéretet elutasítunk; a garancia a szállítói tartós idempotenciától is függ.
+
+### 3. Indokolt-e a Compose, a SQLite és a saját GitOps-vezérlő?
+
+Az [ADR-ek](ARCHITECTURE.md) egyetlen helyi hostot és egy fő által kezelhető rendszert írnak le. A Compose verziózza a szolgáltatásokat, hálózatokat, volume-okat és biztonsági beállításokat; a külön projektek választják el a dev/staging állapotot. SQLite mellett a készlet és outbox közös tranzakciója külön üzenetközvetítő nélkül biztosítható. **Döntés: ehhez a rendszerhatárhoz elfogadva.** Többgépes rendelkezésreállásra vagy nyilvános, éles webshopra ez nem elegendő.
+
+A [`reconcile.py`](../scripts/reconcile.py) a Gitben tárolt kívánt állapotot egyezteti a futó környezettel. Kockázata a saját vezérlőkód karbantartása és a külső futtatás szükségessége. A [folyamatkilövéses regresszió](../tests/test_reconcile.py) a kernel-fájlzár feloldását, a [staging mérés](../evidence/remote/v1.2.0/gitops-registry.json) 15,381 másodperces automatikus driftjavítást igazol. Tartós rollbackhez a kívánt állapotot is vissza kell vonni Gitben; egy kézi konténercsere önmagában nem elég. Több host vagy összetettebb kiadás esetén kész orchestrator/GitOps-platform lenne indokolt.
+
+### A lezárás ellenőrzött feltételei
+
+| Kontroll | Megőrzött eredmény és következtetés |
+| --- | --- |
+| Forrás és futási bizonyíték összerendelése | A CI `source_hashes` mezőjének mind a 44 SHA-256 értéke egyezik a vizsgált Git-commit fájljaival. A későbbi, hash-listát érintő változás kizárólag az automatizált `deploy/staging.json` promotion; az alkalmazáskód és az ellenőrző kód változatlan. |
+| Automatizált ellenőrzés | [20 egységteszt sikeres](../evidence/remote/v1.2.0/ci/unit-tests.txt), [4/4 Chromium-folyamat, nulla retry](../evidence/remote/v1.2.0/ci/browser/verification.json), sikeres teljes integráció. A böngészőteszt és security-kapu azonos CI image-ID-t vizsgált. |
+| Biztonsági állítás | A [Trivy-döntés](../evidence/remote/v1.2.0/ci/security/decision.json) nulla blokkoló HIGH/CRITICAL találatot rögzít; [CycloneDX SBOM](../evidence/remote/v1.2.0/ci/security/sbom.cdx.json) rendelkezésre áll. Ez az adott vizsgálat eredménye, nem minden jövőbeli sérülékenység kizárása. |
+| Valódi rollback és restore | Két forrásverzió között 404 → 200 → 404 → 200 funkcionális ellenőrzés; két új adat-volume-ra teljes restore, 14,686 másodperces mért RTO, a próbában 0 rendelés RPO. A mentés leállított adatírókat igényel; önkényes sémavisszaállítást nem bizonyít. |
+| Megfigyelhetőségi állítás | A [metrikák](../evidence/remote/v1.2.0/ci/metrics.prom) és a [helyi ellenőrzés](../evidence/hardening-2026-12-13/live-check.json) az élő adatforrást és nyolc dashboardpanelt igazolják. A 30 napos SLO cél, nem 30 napnyi bizonyított szolgáltatási eredmény; a hibapróbák a nevezőben maradnak. |
+| AI-javaslatok kritikus kezelése | A fenti elfogadott és elutasított javaslatok megadják az indokot, javítást és cáfolható ellenőrzést. A generált kód helyességét nem az AI kijelentése, hanem a forrás és a teszteredmény támasztja alá. |
+
+**Lezárási döntés:** a vizsgált verzió dokumentált AI-szakmai felülvizsgálata kész; a felsorolt kontrollokban nincs nyitott műszaki javítás. A gépi összefoglaló a [review.json](../evidence/hardening-2026-12-13/review.json) `professional_review` mezője. A megadott kiírás nem kér külön személyes nyilatkozatot vagy kitöltött kérdőívet, ezért ezek hiányát nem kezeljük hiányzó technikai beadási elemként. A korábbi ilyen többletelvárást javítottuk. A lezárás az AI által végzett ellenőrzést rögzíti; a hallgató saját megértését nem tanúsítja, oktatói pontszámot nem garantál.

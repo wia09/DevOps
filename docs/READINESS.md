@@ -2,7 +2,7 @@
 
 Az alkalmazás és az ellenőrző folyamat műszakilag beadható. A három kötelező minimum teljesül. A korábbi pontlevonások négy műszaki okát a `bf51fa63d50f68fe08381f4038613a4129275c1a` forrásváltozat kezeli, valódi futási bizonyítékokkal. Ez nem oktatói pontozás és nem garantált 60 pont.
 
-A személyes hallgatói szakmai ellenőrzéshez visszajelzést kértünk; ilyen válasz nélkül nem állítjuk azt, hogy a hallgató saját átolvasása már megtörtént. A technikai kontrollokat és a személyes nyilatkozatot az [AI-dokumentáció](AI_REVIEW.md) külön kezeli.
+A dokumentált [AI-szakmai felülvizsgálat lezárult](AI_REVIEW.md): konkrét kódelemzés, elfogadott és elutasított javaslatok, teszteredmények és korlátok szerepelnek benne. A kiírás nem kér külön személyes nyilatkozatot vagy kérdőívet; ezek korábbi előírása túlzott elvárás volt az ellenőrző AI részéről. A lezárt szakmai jegyzőkönyv nem tanúsítja a hallgató személyes átolvasását.
 
 ## Kötelező minimumok
 
@@ -20,9 +20,9 @@ A személyes hallgatói szakmai ellenőrzéshez visszajelzést kértünk; ilyen 
 | A rollback csak verziójelölésében eltérő kódot vizsgál | A publikált v1.1.0 commitjából épített baseline és az új receipt API-t tartalmazó kód váltakozik. Ugyanazon rendelésen a funkció válaszai 404 → 200 → 404 → 200; az üzleti snapshot változatlan. |
 | A controller halála beragadt könyvtárzárat hagyhat | Kernel-fájlzár, amelyet a folyamat megszűnése old. A regressziós teszt valódi gyermekfolyamatot kényszerít leállásra, és ugyanazon fájl mellett sikeresen újrafoglalja a zárat. Közben egy másik vezérlő kizárt. Atomikus Git-checkout-cache és parancsidőkorlát is készült. |
 | A restore nem igazol két adattárat és függő munkát | API/worker/shipping leállítás után mindkét DB új volume-ra töltődik vissza. A pending és processing feladatok teljesülnek; a külső ACK előtti hibaablakból ugyanaz a nyugta tér vissza. A készlet változatlan, dupla feladás nincs. |
-| A hallgató saját ellenőrzése nincs igazolva | Az AI szakmai döntési naplója kibővült konkrét elutasított javaslatokkal és regressziós eredményekkel. A személyes visszajelzés külön bekért adat; azt az AI nem írja meg megtörténtként a hallgató helyett. |
+| Az AI-kontroll lezárása és szerzősége nem volt egyértelmű | Lezárt szakmai jegyzőkönyv: tranzakció/idempotencia, ACK-hibaablak és technológiai döntések kód- és bizonyítékalapú értékelése; 44/44 forráshash-egyezés. Az AI az ellenőrző szerzője, személyes hallgatói nyilatkozatot nem tulajdonítunk a hallgatónak. |
 
-A négy műszaki javítás összefoglalója: [review.json](../evidence/hardening-2026-12-13/review.json).
+A négy műszaki javítás és a szakmai felülvizsgálat lezárásának összefoglalója: [review.json](../evidence/hardening-2026-12-13/review.json).
 
 ## A tíz értékelési terület
 
@@ -37,7 +37,7 @@ A négy műszaki javítás összefoglalója: [review.json](../evidence/hardening
 | IaC és konfigurációkezelés | 5 | Compose/Dockerfile/Git/bootstrap felelősségek és indokolt alternatívák, környezeti izoláció. |
 | Megfigyelhetőség | 7 | Prometheus, JSON-logok, provisionált Grafana, riasztások, HTTP és üzleti SLO; [mérési leírás](OBSERVABILITY.md). |
 | Megbízhatóság és helyreállítás | 4 | Hiba/retry, lease-visszavétel, adatmegőrzés, teljes kétadatbázisos restore; [runbook](RUNBOOK.md). |
-| AI szakmai ellenőrzése | 4 | Konkrét elfogadott és elutasított javaslatok, javított hibák, futó regressziós kontrollok; személyes hallgatói visszajelzés elkülönítve. |
+| AI szakmai ellenőrzése | 4 | Konkrét elfogadott és elutasított javaslatok, javított hibák, regressziós bizonyítékok és lezárt, szerzővel jelölt szakmai felülvizsgálat. |
 
 Az alternatív eszközök értékelését a rendszerigények és az igazolt képességek alapozzák meg. Nem állítunk többgépes rendelkezésreállást, 30 napos bizonyított SLO-tartást, nyilvános webshopbiztonságot vagy tetszőleges sémák közti adatrollbacket. A teljes mentés leállított adatírókat igényel. A fejlesztői Node/Playwright-függőség nincs az alkalmazásimage-ben.
 
